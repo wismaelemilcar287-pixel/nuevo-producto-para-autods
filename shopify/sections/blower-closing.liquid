@@ -1,0 +1,89 @@
+{% comment %}
+  Section contract.
+  Closing line whose letters fly into place, with a buy button.
+{% endcomment %}
+{%- liquid
+  assign bl_font = section.settings.font | font_modify: 'weight', '900' | default: section.settings.font
+  assign variant = section.settings.product.selected_or_first_available_variant
+-%}
+{{ 'blower.css' | asset_url | stylesheet_tag }}
+<style>
+  {{ section.settings.font | font_face: font_display: 'swap' }}
+  {{ bl_font | font_face: font_display: 'swap' }}
+  #bl-{{ section.id }}{--bl-font:{{ section.settings.font.family }};--bl-bg:{{ section.settings.bg }};--bl-deep:{{ section.settings.deep }};--bl-text:{{ section.settings.text }};--bl-btn-text:{{ section.settings.btn_text }};}
+</style>
+<div class="bl bl-end" id="bl-{{ section.id }}" data-blower-end>
+  <h2 data-line>{{ section.settings.line | escape }}</h2>
+  {%- if variant -%}
+      {%- form 'product', section.settings.product -%}
+        <input type="hidden" name="id" value="{{ variant.id }}">
+        <button class="bl-btn" type="submit"{% unless variant.available %} disabled{% endunless %}>
+          {%- if variant.available -%}{{ section.settings.button | escape }}{%- else -%}{{ 'products.product.sold_out' | t }}{%- endif -%}
+        </button>
+      {%- endform -%}
+    {%- else -%}
+      <button class="bl-btn" type="button" disabled>{{ section.settings.button | escape }}</button>
+    {%- endif -%}
+</div>
+<script src="{{ 'blower.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "Blower closing",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Product"
+    },
+    {
+      "type": "text",
+      "id": "line",
+      "label": "Closing line",
+      "default": "Grab it. Blow it dry."
+    },
+    {
+      "type": "text",
+      "id": "button",
+      "label": "Button text",
+      "default": "Add to cart"
+    },
+    {
+      "type": "font_picker",
+      "id": "font",
+      "label": "Font",
+      "default": "archivo_n7"
+    },
+    {
+      "type": "color",
+      "id": "bg",
+      "label": "Background",
+      "default": "#c4070c"
+    },
+    {
+      "type": "color",
+      "id": "deep",
+      "label": "Outer edge",
+      "default": "#050202"
+    },
+    {
+      "type": "color",
+      "id": "text",
+      "label": "Text and button",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "btn_text",
+      "label": "Button text",
+      "default": "#0a0202"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Blower closing"
+    }
+  ]
+}
+{% endschema %}

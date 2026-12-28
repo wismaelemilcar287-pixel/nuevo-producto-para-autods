@@ -7,17 +7,17 @@
 <meta name="claude:search" content="Animated product landing page concept for a cordless turbo air blower. An iron gray 3D blower assembles itself on load, then comes apart and rebuilds on its own in a loop, over a glowing red stage with a giant outlined word. Includes three numbered benefits on black and an animated closing line. Also: exploded view, product page prototype.">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:#c00a10;--ink:#fff3f4;--dark:#120405;--pale:#fff3f4;--hot:#ff4038;--g1:#ff3b30;--g2:#d90f14;--g3:#c00a10;--g4:#760006}
+:root{--bg:#c4070c;--ink:#fff;--dark:#050202;--pale:#fff;--hot:#f0201a;--g1:#f0201a;--g2:#c4070c;--g4:#050202}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
 h1,h2,h3,p{margin:0}
 h1,h2{font-weight:850;font-stretch:118%;line-height:1;letter-spacing:-.025em;text-wrap:balance}
-button{font:700 17px/1 Archivo,Arial,sans-serif;min-height:54px;padding:0 28px;border:0;border-radius:6px;background:#fff;color:#2b0011;cursor:pointer;transition:transform .15s cubic-bezier(.16,1,.3,1),background-color .15s}
-button:hover{background:#ffd9e4}button:active{transform:scale(.97)}
+button{font:700 17px/1 Archivo,Arial,sans-serif;min-height:54px;padding:0 28px;border:0;border-radius:6px;background:#fff;color:#0a0202;cursor:pointer;transition:transform .15s cubic-bezier(.16,1,.3,1),background-color .15s}
+button:hover{background:#ddd}button:active{transform:scale(.97)}
 button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 #track{position:relative}
-#stage{position:relative;height:100vh;height:100svh;overflow:hidden;background:radial-gradient(ellipse 60% 55% at 52% 42%,var(--g1) 0%,var(--g2) 45%,transparent 100%),linear-gradient(var(--g3),var(--g4))}
-#word{position:absolute;inset:0;display:grid;place-items:center;font-weight:900;font-stretch:125%;font-size:21.5vw;line-height:.8;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:2px rgba(255,214,226,.6);white-space:nowrap;will-change:transform}
+#stage{position:relative;height:100vh;height:100svh;overflow:hidden;background:radial-gradient(ellipse 85% 62% at 52% 44%,var(--g1) 0%,var(--g2) 42%,transparent 100%),var(--g4)}
+#word{position:absolute;inset:0;display:grid;place-items:center;font-weight:900;font-stretch:125%;font-size:21.5vw;line-height:.8;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.5);white-space:nowrap;will-change:transform}
 canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 #hero{position:absolute;left:max(5vw,20px);right:max(5vw,20px)}
 #hero{inset-block:0;padding-block:34px;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none}
@@ -34,16 +34,16 @@ article+article{margin-top:clamp(56px,8vw,120px)}
 article:nth-child(even) .shot{order:-1}
 .n{font-size:clamp(76px,11vw,150px);font-weight:900;font-stretch:125%;line-height:.9;color:transparent;-webkit-text-stroke:2px var(--hot)}
 article h2{font-size:clamp(30px,3.6vw,48px);margin:14px 0 12px}
-article p{max-width:32em;color:#ecd0d8}
+article p{max-width:32em;color:#d8d2d2}
 .shot{aspect-ratio:5/4;background:#fff;border-radius:6px;overflow:hidden}
 .shot img{width:100%;height:100%;object-fit:cover;display:block}
-#end{background:linear-gradient(var(--g4),var(--g3));overflow:clip;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;text-align:center;padding:60px 20px}
+#end{background:radial-gradient(ellipse 80% 60% at 50% 50%,var(--g2),transparent 100%),var(--g4);overflow:clip;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;text-align:center;padding:60px 20px}
 #end h2{font-size:clamp(46px,10.5vw,150px);font-stretch:125%;font-weight:900}
 #end h2 span{display:inline-block;white-space:nowrap}
 #end i{font-style:normal;display:inline-block;transition:transform .9s cubic-bezier(.16,1,.3,1),opacity .5s;transition-delay:calc(var(--i)*22ms)}
 #end.wait i{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r))}
-footer{background:var(--dark);color:#d9b8c3;padding:22px max(5vw,20px);font-size:14px}
-#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#fff;color:#2b0011;padding:14px 20px;border-radius:6px;font-size:15px;width:max-content;max-width:calc(100vw - 32px);box-shadow:0 8px 30px #0005}
+footer{background:var(--dark);color:#bdb4b4;padding:22px max(5vw,20px);font-size:14px}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#fff;color:#0a0202;padding:14px 20px;border-radius:6px;font-size:15px;width:max-content;max-width:calc(100vw - 32px);box-shadow:0 8px 30px #0005}
 #toast:empty{display:none}
 @media(max-width:700px){
 #word{font-size:46vw;writing-mode:vertical-rl;-webkit-text-stroke-width:1.5px}
@@ -91,11 +91,11 @@ R.outputEncoding=T.sRGBEncoding;
 const S=new T.Scene(),cam=new T.PerspectiveCamera(28,1,.1,60),G=new T.Group(),M=new T.Group();
 S.add(G);G.add(M);
 {const E=new T.Scene();E.background=new T.Color(0x08080a);const p=(w,h,x,y,z,c,i)=>{const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({color:new T.Color(c).multiplyScalar(i),side:T.DoubleSide}));m.position.set(x,y,z);m.lookAt(0,0,0);E.add(m)};
-p(1.6,9,-6,1,5,0xffffff,3);p(1.2,9,6,1,4,0xffffff,3);p(8,1.6,0,7,2,0xffffff,3);p(3,6,0,0,-8,0xff3f7f,.5);
+p(1.6,9,-6,1,5,0xffffff,3);p(1.2,9,6,1,4,0xffffff,3);p(8,1.6,0,7,2,0xffffff,3);p(3,6,0,0,-8,0xff2010,.5);
 const P=new T.PMREMGenerator(R);S.environment=P.fromScene(E,.03).texture;P.dispose()}
 S.add(new T.HemisphereLight(0xffffff,0x30303a,.35));
 const L=(c,i,x,y,z)=>{const l=new T.DirectionalLight(c,i);l.position.set(x,y,z);S.add(l)};
-L(0xffffff,1.25,-3,6,6);L(0xffffff,.9,6,2,3);L(0xff6fa0,.7,-5,1,-4);
+L(0xffffff,1.25,-3,6,6);L(0xffffff,.9,6,2,3);L(0xff3a20,.7,-5,1,-4);
 const mat=(c,r=.46,m=.35)=>new T.MeshStandardMaterial({color:new T.Color(c).convertSRGBToLinear(),roughness:r,metalness:m,flatShading:true});
 const glass=(c,o,ro=.16)=>new T.MeshPhysicalMaterial({color:new T.Color(c).convertSRGBToLinear(),roughness:ro,metalness:.15,clearcoat:.6,clearcoatRoughness:.12,envMapIntensity:.55,transparent:true,opacity:o,flatShading:true});
 const body=glass(0x050506,.9),clear=glass(0x050506,.66,.1),deep=mat(0x1b1c1f,.6),edge=glass(0x222126,.93),glow=mat(0x8b9096,.35);

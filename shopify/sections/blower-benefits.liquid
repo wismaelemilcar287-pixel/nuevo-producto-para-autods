@@ -1,0 +1,105 @@
+{% comment %}
+  Section contract.
+  Numbered benefits with large photos on a dark background.
+{% endcomment %}
+{%- liquid
+  assign bl_font = section.settings.font | font_modify: 'weight', '900' | default: section.settings.font
+-%}
+{{ 'blower.css' | asset_url | stylesheet_tag }}
+<style>
+  {{ section.settings.font | font_face: font_display: 'swap' }}
+  {{ bl_font | font_face: font_display: 'swap' }}
+  #bl-{{ section.id }}{--bl-font:{{ section.settings.font.family }};--bl-bg:{{ section.settings.bg }};--bl-text:{{ section.settings.text }};--bl-accent:{{ section.settings.accent }};}
+</style>
+<div class="bl bl-why" id="bl-{{ section.id }}">
+  {%- for block in section.blocks -%}
+    <div class="bl-item" {{ block.shopify_attributes }}>
+      <div>
+        <div class="bl-n" aria-hidden="true">{{ forloop.index }}</div>
+        <h2>{{ block.settings.title | escape }}</h2>
+        <p>{{ block.settings.text | escape }}</p>
+      </div>
+      <div class="bl-shot">
+        {%- if block.settings.image != blank -%}
+          {{ block.settings.image | image_url: width: 1400 | image_tag: loading: 'lazy', widths: '400,700,1000,1400', sizes: '(max-width: 700px) 90vw, 50vw' }}
+        {%- else -%}
+          {{ 'image' | placeholder_svg_tag }}
+        {%- endif -%}
+      </div>
+    </div>
+  {%- endfor -%}
+</div>
+
+{% schema %}
+{
+  "name": "Blower benefits",
+  "tag": "section",
+  "max_blocks": 6,
+  "settings": [
+    {
+      "type": "font_picker",
+      "id": "font",
+      "label": "Font",
+      "default": "archivo_n7"
+    },
+    {
+      "type": "color",
+      "id": "bg",
+      "label": "Background",
+      "default": "#050202"
+    },
+    {
+      "type": "color",
+      "id": "text",
+      "label": "Text",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "accent",
+      "label": "Number color",
+      "default": "#f0201a"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "benefit",
+      "name": "Benefit",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Air where you aim it"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Photo"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Blower benefits",
+      "blocks": [
+        {
+          "type": "benefit"
+        },
+        {
+          "type": "benefit"
+        },
+        {
+          "type": "benefit"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

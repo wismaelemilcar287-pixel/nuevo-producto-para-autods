@@ -11,11 +11,11 @@ R.outputEncoding=T.sRGBEncoding;
 const S=new T.Scene(),cam=new T.PerspectiveCamera(28,1,.1,60),G=new T.Group(),M=new T.Group();
 S.add(G);G.add(M);
 {const E=new T.Scene();E.background=new T.Color(0x08080a);const p=(w,h,x,y,z,c,i)=>{const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({color:new T.Color(c).multiplyScalar(i),side:T.DoubleSide}));m.position.set(x,y,z);m.lookAt(0,0,0);E.add(m)};
-p(1.6,9,-6,1,5,0xffffff,3);p(1.2,9,6,1,4,0xffffff,3);p(8,1.6,0,7,2,0xffffff,3);p(3,6,0,0,-8,0xff3f7f,.5);
+p(1.6,9,-6,1,5,0xffffff,3);p(1.2,9,6,1,4,0xffffff,3);p(8,1.6,0,7,2,0xffffff,3);p(3,6,0,0,-8,0xff2010,.5);
 const P=new T.PMREMGenerator(R);S.environment=P.fromScene(E,.03).texture;P.dispose()}
 S.add(new T.HemisphereLight(0xffffff,0x30303a,.35));
 const L=(c,i,x,y,z)=>{const l=new T.DirectionalLight(c,i);l.position.set(x,y,z);S.add(l)};
-L(0xffffff,1.25,-3,6,6);L(0xffffff,.9,6,2,3);L(0xff6fa0,.7,-5,1,-4);
+L(0xffffff,1.25,-3,6,6);L(0xffffff,.9,6,2,3);L(0xff3a20,.7,-5,1,-4);
 const mat=(c,r=.46,m=.35)=>new T.MeshStandardMaterial({color:new T.Color(c).convertSRGBToLinear(),roughness:r,metalness:m,flatShading:true});
 const glass=(c,o,ro=.16)=>new T.MeshPhysicalMaterial({color:new T.Color(c).convertSRGBToLinear(),roughness:ro,metalness:.15,clearcoat:.6,clearcoatRoughness:.12,envMapIntensity:.55,transparent:true,opacity:o,flatShading:true});
 const body=glass(0x050506,.9),clear=glass(0x050506,.66,.1),deep=mat(0x1b1c1f,.6),edge=glass(0x222126,.93),glow=mat(0x8b9096,.35);
