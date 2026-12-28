@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Turbo blower demo</title>
+<meta name="claude:search" content="Animated product landing page concept for a cordless turbo air blower. An iron gray 3D blower assembles itself on load, comes apart and rebuilds as you scroll, over a solid orange stage with a giant outlined word. Includes three numbered benefits on black and an animated closing line. Also: exploded view, scroll animation, product page prototype.">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#ff5b1f;--ink:#120d0a;--dark:#100e0d;--pale:#fff4ee}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}
+h1,h2{font-weight:850;font-stretch:118%;line-height:1;letter-spacing:-.025em;text-wrap:balance}
+button{font:700 17px/1 Archivo,Arial,sans-serif;min-height:54px;padding:0 28px;border:0;border-radius:6px;background:var(--ink);color:#fff;cursor:pointer;transition:transform .15s cubic-bezier(.16,1,.3,1),background-color .15s}
+button:hover{background:#33251d}button:active{transform:scale(.97)}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#track{height:460vh;position:relative}
+#stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+#word{position:absolute;inset:0;display:grid;place-items:center;font-weight:900;font-stretch:125%;font-size:21.5vw;line-height:.8;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:2px rgba(18,13,10,.5);white-space:nowrap;will-change:transform}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#hero,.cap{position:absolute;left:max(5vw,20px);right:max(5vw,20px)}
+#hero{inset-block:0;padding-block:34px;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none}
+#hero h1{font-size:clamp(34px,5vw,68px);max-width:9em}
+#buy{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+#buy strong{font-size:30px;font-stretch:115%;display:block;line-height:1.1}
+#buy small{font-size:14px}
+#hero button{pointer-events:auto}
+.cap{bottom:44px;opacity:0;pointer-events:none}
+.cap h2{font-size:clamp(32px,4.6vw,60px);max-width:11em}
+#why{background:var(--dark);color:var(--pale);padding:clamp(56px,8vw,120px) max(5vw,20px)}
+article{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(20px,5vw,80px);align-items:center;max-width:1240px;margin:0 auto}
+article+article{margin-top:clamp(56px,8vw,120px)}
+article:nth-child(even) .shot{order:-1}
+.n{font-size:clamp(76px,11vw,150px);font-weight:900;font-stretch:125%;line-height:.9;color:transparent;-webkit-text-stroke:2px var(--bg)}
+article h2{font-size:clamp(30px,3.6vw,48px);margin:14px 0 12px}
+article p{max-width:32em;color:#dccfc7}
+.shot{aspect-ratio:5/4;background:#fff;border-radius:6px;overflow:hidden}
+.shot img{width:100%;height:100%;object-fit:cover;display:block}
+#end{overflow:clip;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;text-align:center;padding:60px 20px}
+#end h2{font-size:clamp(46px,10.5vw,150px);font-stretch:125%;font-weight:900}
+#end h2 span{display:inline-block;white-space:nowrap}
+#end i{font-style:normal;display:inline-block;transition:transform .9s cubic-bezier(.16,1,.3,1),opacity .5s;transition-delay:calc(var(--i)*22ms)}
+#end.wait i{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r))}
+footer{background:var(--dark);color:#cbbdb4;padding:22px max(5vw,20px);font-size:14px}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#fff;color:var(--ink);padding:14px 20px;border-radius:6px;font-size:15px;width:max-content;max-width:calc(100vw - 32px);box-shadow:0 8px 30px #0005}
+#toast:empty{display:none}
+@media(max-width:700px){
+#word{font-size:46vw;writing-mode:vertical-rl;-webkit-text-stroke-width:1.5px}
+article{grid-template-columns:minmax(0,1fr)}article .shot{order:-1}
+#hero{padding-block:26px 24px}#buy button{flex:1}
+}
+@media(prefers-reduced-motion:reduce){#track{height:auto}#stage{position:relative}.cap{display:none}#end i,button{transition:none}#end.wait i{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<main>
+<section id="track" aria-label="Turbo blower">
+ <div id="stage">
+  <div id="word" aria-hidden="true">TURBO</div>
+  <canvas id="c" role="img" aria-label="3D model of an iron gray cordless turbo blower coming apart and assembling"></canvas>
+  <div id="hero"><h1>The cordless turbo blower</h1>
+   <div id="buy"><p><strong>$59.99</strong><small>Sample price, not final</small></p><button class="add">Add to cart</button></div></div>
+  <div class="cap" id="c1"><h2>Every piece in its place.</h2></div>
+  <div class="cap" id="c2"><h2>Built to move air.</h2></div>
+ </div>
+</section>
+<section id="why" aria-label="Benefits">
+ <article><div><div class="n" aria-hidden="true">1</div><h2>Air where you aim it</h2><p>The tapered nozzle points the airflow at mirrors, wheels, grilles and vents.</p></div><div class="shot"><img src="nozzle.jpg" alt="Close view of the tapered nozzle"></div></article>
+ <article><div><div class="n" aria-hidden="true">2</div><h2>A fan behind the cone</h2><p>Air runs from the fan, around the inner cone and out through one narrow opening.</p></div><div class="shot"><img src="fan.jpg" alt="Nozzle removed, showing the inner cone and fan"></div></article>
+ <article><div><div class="n" aria-hidden="true">3</div><h2>No cord to drag</h2><p>Pick it up and walk around the car. Nothing to plug in while you work.</p></div><div class="shot"><img src="whole.jpg" loading="lazy" alt="The iron gray blower with its orange button"></div></article>
+</section>
+<section id="end" class="wait"><h2 id="line" aria-label="Grab it. Blow it dry."></h2><button class="add">Add to cart</button></section>
+</main>
+<footer>Design preview with an illustrative 3D model. The final page will use the real product. Do not take the device apart.</footer>
+<div id="toast" role="status"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let tt;document.querySelectorAll('.add').forEach(b=>b.onclick=()=>{$('toast').textContent='Preview only. In your Shopify store this adds the real product.';clearTimeout(tt);tt=setTimeout(()=>$('toast').textContent='',3500)});
+
+let k=0;const rnd=n=>(Math.sin(n*91.7)*43758.5)%1;
+$('line').innerHTML='Grab it.|Blow it dry.'.split('|').map(l=>'<div aria-hidden="true">'+l.split(' ').map(w=>'<span>'+[...w].map(ch=>{k++;return`<i style="--i:${k};--x:${rnd(k)*220}px;--y:${rnd(k+40)*260}px;--r:${rnd(k+80)*160}deg">${ch}</i>`}).join('')+'</span>').join(' ')+'</div>').join('');
+if(calm)$('end').classList.remove('wait');
+else new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){$('end').classList.remove('wait');o.disconnect()}},{threshold:.35}).observe($('end'));
+
+const T=window.THREE;
+if(T){
+const R=new T.WebGLRenderer({canvas:$('c'),alpha:true,antialias:true});
+R.outputEncoding=T.sRGBEncoding;
+const S=new T.Scene(),cam=new T.PerspectiveCamera(28,1,.1,60),G=new T.Group(),M=new T.Group();
+S.add(G);G.add(M);
+S.add(new T.HemisphereLight(0xffffff,0x7a3a20,.75));
+const L=(c,i,x,y,z)=>{const l=new T.DirectionalLight(c,i);l.position.set(x,y,z);S.add(l)};
+L(0xffffff,2.6,-3,6,6);L(0xffffff,1.7,6,2,3);L(0xffb494,1.1,-5,1,-4);
+const mat=(c,r=.46,m=.35)=>new T.MeshStandardMaterial({color:new T.Color(c).convertSRGBToLinear(),roughness:r,metalness:m,flatShading:true});
+const body=mat(0x2b2d31),deep=mat(0x1b1c1f,.6),edge=mat(0x55595f,.38),glow=mat(0x8b9096,.35);
+const tex=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'));const t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;t.anisotropy=4;return t};
+const parts=[];
+const part=(pos,off,rot,...ms)=>{const g=new T.Group();ms.forEach(m=>g.add(m));g.position.set(...pos);M.add(g);parts.push({g,p:new T.Vector3(...pos),o:off,r:rot})};
+const mesh=(geo,m,x=0,y=0,z=0)=>{const o=new T.Mesh(geo,m);o.position.set(x,y,z);return o};
+const oct=(a,b,len)=>new T.CylinderGeometry(a,b,len,8).rotateY(Math.PI/8).rotateZ(Math.PI/2);
+const cham=(w,d,h,c=.16)=>{const s=new T.Shape(),x=w/2,z=d/2;s.moveTo(-x+c,-z);[[x-c,-z],[x,-z+c],[x,z-c],[x-c,z],[-x+c,z],[-x,z-c],[-x,-z+c]].forEach(q=>s.lineTo(...q));s.closePath();return new T.ExtrudeGeometry(s,{depth:h,bevelEnabled:true,bevelSize:.02,bevelThickness:.02,bevelSegments:1}).translate(0,0,-h/2).rotateX(Math.PI/2)};
+const box=(w,h,d)=>new T.BoxGeometry(w,h,d);
+const face=(r,m)=>new T.Mesh(new T.CircleGeometry(r,8).rotateZ(Math.PI/8),m);
+
+const lin=c=>new T.Color(c).convertSRGBToLinear();
+const brush=(x,w,h,c,v)=>{x.fillStyle=c;x.fillRect(0,0,w,h);for(let i=0;i<1500;i++){x.fillStyle=i%2?'rgba(255,255,255,.05)':'rgba(0,0,0,.12)';const n=Math.abs(rnd(i))*60+10;v?x.fillRect(Math.abs(rnd(i+7))*w,Math.abs(rnd(i+3))*h,1.5,n):x.fillRect(Math.abs(rnd(i+7))*w,Math.abs(rnd(i+3))*h,n,1.5)}};
+const lines=(x,a,c='#0c0d0e',w=5)=>{x.strokeStyle=c;x.lineWidth=w;a.forEach(q=>{x.beginPath();q.forEach((p,i)=>i?x.lineTo(...p):x.moveTo(...p));x.stroke()})};
+const skin=(w,h,t)=>new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshStandardMaterial({map:t,roughness:.5,metalness:.3}));
+const orange=new T.MeshStandardMaterial({color:lin(0xd9700a),roughness:.5});
+const silver=new T.MeshStandardMaterial({color:lin(0x7f8286),roughness:.35,metalness:.35});
+const spin=new T.Group();
+const hole=face(.3,new T.MeshBasicMaterial({color:0x050505}));hole.rotation.y=-Math.PI/2;hole.position.x=-.45;
+const lip=new T.Mesh(new T.TorusGeometry(.325,.035,8,32),edge);lip.rotation.y=Math.PI/2;lip.position.x=-.45;
+part([-1.13,0,0],[-1.75,.3,.5],[1.3,.25,.2],mesh(oct(.36,.72,.88),body),hole,lip);
+const cone=new T.Mesh(new T.CylinderGeometry(.03,.4,.75,32).rotateZ(Math.PI/2),silver);
+const flange=new T.Mesh(new T.CylinderGeometry(.5,.5,.06,32).rotateZ(Math.PI/2),silver);flange.position.x=.38;
+part([-1.09,0,0],[-.8,.12,.25],[.9,.1,0],cone,flange);
+const ft=tex(512,512,x=>{x.fillStyle='#3a3c40';x.fillRect(0,0,512,512);x.translate(256,256);x.fillStyle='#060606';for(let i=0;i<11;i++){x.save();x.rotate(i*Math.PI*2/11);x.beginPath();x.moveTo(-16,-78);x.lineTo(-44,-184);x.quadraticCurveTo(0,-204,44,-184);x.lineTo(16,-78);x.fill();x.restore()}x.beginPath();x.arc(0,0,26,0,7);x.fill()});
+const fan=new T.Mesh(new T.CircleGeometry(.64,8).rotateZ(Math.PI/8),new T.MeshStandardMaterial({map:ft,roughness:.55,metalness:.3}));fan.rotation.y=-Math.PI/2;fan.position.x=-.052;
+part([-.66,0,0],[-.35,1.05,.1],[-.5,.15,.1],mesh(oct(.72,.72,.09),edge),fan);
+const bt=tex(512,200,x=>{brush(x,512,200,'#3c3e42');lines(x,[[[14,14],[498,14],[498,186],[14,186],[14,14]],[[60,170],[130,40],[200,170],[60,170]],[[170,40],[300,40],[235,160],[170,40]],[[320,40],[450,40],[385,160],[320,40]]])});
+const bz=skin(1.36,.5,bt);bz.position.z=.668;const bk=skin(1.36,.5,bt);bk.position.z=-.668;bk.rotation.y=Math.PI;
+part([.12,0,0],[.15,.7,0],[.2,0,-.1],mesh(oct(.72,.72,1.46),body),bz,bk);
+const rb=face(.5,new T.MeshStandardMaterial({color:lin(0x0c0c0d),roughness:.8}));rb.rotation.y=Math.PI/2;rb.position.x=.132;
+part([.97,0,0],[1.35,.45,.2],[-1.2,.4,0],mesh(oct(.72,.56,.26),edge),rb);
+const HT=3.75,sd=tex(320,1100,x=>{brush(x,320,1100,'#3f4145',1);x.fillStyle='#060606';x.fillRect(90,52,130,22);lines(x,[[[12,12],[44,12],[44,110],[14,140],[14,1086],[306,1086],[306,12],[250,12]],[[20,400],[280,110]],[[20,450],[290,160]],[[20,450],[290,560]],[[20,800],[290,620]],[[20,800],[290,1000]],[[20,880],[230,1040]]])});
+const fr=tex(200,1100,x=>{brush(x,200,1100,'#8d8f93');for(let i=1;i<11;i++)lines(x,[[[0,i*100],[200,i*100]]],'#4b4d51',5)});
+const s1=skin(.78,HT-.06,sd);s1.position.z=.425;const s2=skin(.78,HT-.06,sd);s2.position.z=-.425;s2.rotation.y=Math.PI;
+const s3=skin(.5,HT-.06,fr);s3.position.x=-.575;s3.rotation.y=-Math.PI/2;
+const hd=[mesh(cham(1.1,.8,HT),body),s1,s2,s3];
+for(let i=0;i<3;i++){const v=mesh(box(.03,.05,.17),deep,-.49,HT/2-.42-i*.12,.34);v.rotation.set(0,Math.PI/4,.35);hd.push(v)}
+part([.16,-.66-HT/2,0],[.1,-.55,0],[0,.3,.05],...hd);
+part([-.43,-1.22,0],[-.95,-.1,.9],[.6,.8,.4],mesh(box(.07,.26,.26),orange));
+M.position.set(.1,1.85,0);
+
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),sm=(x,a,b)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)},out=x=>1-(1-x)**4;
+let W=0,H=0,kx=1,phone=false;
+const pose=(e,t=1)=>parts.forEach((q,i)=>{
+ const d=t<1?1-out(cl((t*1.5)-i*.04)):0,a=Math.max(e,d*1.5),f=t<1?1+d*1.6:1;
+ q.g.position.set(q.p.x+q.o[0]*a*kx*f,q.p.y+q.o[1]*a*f*(phone?1.1:1),q.p.z+q.o[2]*a*.8);
+ q.g.rotation.set(q.r[0]*a,q.r[1]*a,q.r[2]*a)});
+const view=(w,h)=>{const a=w/h,t=Math.tan(14*Math.PI/180);cam.aspect=a;cam.position.set(0,.25,Math.max(7.2/2/t,4.1/2/(t*a)));cam.lookAt(0,0,0);cam.updateProjectionMatrix()};
+
+let cur=0,t0=0,on=true,raf=0,drawn='';
+const target=()=>{const r=$('track').getBoundingClientRect();return calm?0:cl(-r.top/(r.height-H))};
+const frame=now=>{raf=0;t0=t0||now;
+ const t=calm?1:cl((now-t0)/2600),tg=target();cur+=(tg-cur)*.14;if(Math.abs(tg-cur)<.0004)cur=tg;
+ const p=cur,e=sm(p,.06,.36)*(1-sm(p,.56,.86));
+ pose(e,t);
+ G.rotation.set(.1+e*.1,.72+(1-out(t))*1.6-sm(p,.06,.4)*.3-sm(p,.52,.92)*(Math.PI*2-.3),-.05*(1-e));
+ G.scale.setScalar(phone?.9+sm(p,.8,1)*.08:1+sm(p,.8,1)*.06);
+ G.position.set(phone?0:.35,0,0);
+ R.render(S,cam);
+ $('word').style.transform=`translate3d(${phone?0:(.5-p)*5}%,${phone?(.5-p)*10:0}%,0)`;
+ const h=1-sm(p,.03,.1);$('hero').style.opacity=h;$('hero').inert=h<.1;
+ $('c1').style.opacity=sm(p,.24,.32)*(1-sm(p,.5,.57));$('c2').style.opacity=sm(p,.84,.92);
+ if(on&&(t<1||cur!==tg))kick()};
+const kick=()=>{if(!raf)raf=requestAnimationFrame(frame)};
+const fit=()=>{const w=$('stage').clientWidth,h=$('stage').clientHeight;if(w===W&&h===H)return;W=w;H=h;phone=w<701;kx=phone?.52:1.15;R.setPixelRatio(Math.min(devicePixelRatio,1.75));R.setSize(W,H,false);view(W,H);kick()};
+const ro=new ResizeObserver(fit);ro.observe($('stage'));
+const io=new IntersectionObserver(e=>{on=e[0].isIntersecting;if(on)kick()});io.observe($('track'));
+addEventListener('scroll',()=>{if(on)kick()},{passive:true});
+fit();
+}
+}
+</script>
+</body>
+</html>
