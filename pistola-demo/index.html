@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Turbo blower demo</title>
-<meta name="claude:search" content="Animated product landing page concept for a cordless turbo air blower. An iron gray 3D blower assembles itself on load, comes apart and rebuilds as you scroll, over a solid orange stage with a giant outlined word. Includes three numbered benefits on black and an animated closing line. Also: exploded view, scroll animation, product page prototype.">
+<meta name="claude:search" content="Animated product landing page concept for a cordless turbo air blower. An iron gray 3D blower assembles itself on load, then comes apart and rebuilds on its own in a loop, over a solid orange stage with a giant outlined word. Includes three numbered benefits on black and an animated closing line. Also: exploded view, product page prototype.">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--bg:#ff5b1f;--ink:#120d0a;--dark:#100e0d;--pale:#fff4ee}
@@ -15,19 +15,19 @@ h1,h2{font-weight:850;font-stretch:118%;line-height:1;letter-spacing:-.025em;tex
 button{font:700 17px/1 Archivo,Arial,sans-serif;min-height:54px;padding:0 28px;border:0;border-radius:6px;background:var(--ink);color:#fff;cursor:pointer;transition:transform .15s cubic-bezier(.16,1,.3,1),background-color .15s}
 button:hover{background:#33251d}button:active{transform:scale(.97)}
 button:focus-visible{outline:3px solid #fff;outline-offset:3px}
-#track{height:460vh;position:relative}
-#stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+#track{position:relative}
+#stage{position:relative;height:100vh;height:100svh;overflow:hidden}
 #word{position:absolute;inset:0;display:grid;place-items:center;font-weight:900;font-stretch:125%;font-size:21.5vw;line-height:.8;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:2px rgba(18,13,10,.5);white-space:nowrap;will-change:transform}
 canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-#hero,.cap{position:absolute;left:max(5vw,20px);right:max(5vw,20px)}
+#hero{position:absolute;left:max(5vw,20px);right:max(5vw,20px)}
 #hero{inset-block:0;padding-block:34px;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none}
 #hero h1{font-size:clamp(34px,5vw,68px);max-width:9em}
 #buy{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
 #buy strong{font-size:30px;font-stretch:115%;display:block;line-height:1.1}
 #buy small{font-size:14px}
 #hero button{pointer-events:auto}
-.cap{bottom:44px;opacity:0;pointer-events:none}
-.cap h2{font-size:clamp(32px,4.6vw,60px);max-width:11em}
+#play{position:absolute;right:max(5vw,20px);top:28px;min-height:44px;width:44px;padding:0;background:transparent;color:var(--ink);border:2px solid var(--ink);display:grid;place-items:center}
+#play:hover{background:#0001}#play svg{width:16px;height:16px;fill:currentColor}
 #why{background:var(--dark);color:var(--pale);padding:clamp(56px,8vw,120px) max(5vw,20px)}
 article{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(20px,5vw,80px);align-items:center;max-width:1240px;margin:0 auto}
 article+article{margin-top:clamp(56px,8vw,120px)}
@@ -50,7 +50,7 @@ footer{background:var(--dark);color:#cbbdb4;padding:22px max(5vw,20px);font-size
 article{grid-template-columns:minmax(0,1fr)}article .shot{order:-1}
 #hero{padding-block:26px 24px}#buy button{flex:1}
 }
-@media(prefers-reduced-motion:reduce){#track{height:auto}#stage{position:relative}.cap{display:none}#end i,button{transition:none}#end.wait i{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){#play{display:none}#end i,button{transition:none}#end.wait i{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -61,8 +61,7 @@ article{grid-template-columns:minmax(0,1fr)}article .shot{order:-1}
   <canvas id="c" role="img" aria-label="3D model of an iron gray cordless turbo blower coming apart and assembling"></canvas>
   <div id="hero"><h1>The cordless turbo blower</h1>
    <div id="buy"><p><strong>$59.99</strong><small>Sample price, not final</small></p><button class="add">Add to cart</button></div></div>
-  <div class="cap" id="c1"><h2>Every piece in its place.</h2></div>
-  <div class="cap" id="c2"><h2>Built to move air.</h2></div>
+  <button id="play" aria-label="Pause animation"></button>
  </div>
 </section>
 <section id="why" aria-label="Benefits">
@@ -144,25 +143,22 @@ const pose=(e,t=1)=>parts.forEach((q,i)=>{
  q.g.rotation.set(q.r[0]*a,q.r[1]*a,q.r[2]*a)});
 const view=(w,h)=>{const a=w/h,t=Math.tan(14*Math.PI/180);cam.aspect=a;cam.position.set(0,.25,Math.max(7.2/2/t,4.1/2/(t*a)));cam.lookAt(0,0,0);cam.updateProjectionMatrix()};
 
-let cur=0,t0=0,on=true,raf=0,drawn='';
-const target=()=>{const r=$('track').getBoundingClientRect();return calm?0:cl(-r.top/(r.height-H))};
-const frame=now=>{raf=0;t0=t0||now;
- const t=calm?1:cl((now-t0)/2600),tg=target();cur+=(tg-cur)*.14;if(Math.abs(tg-cur)<.0004)cur=tg;
- const p=cur,e=sm(p,.06,.36)*(1-sm(p,.56,.86));
+let clock=0,last=0,play=!calm,on=true,raf=0,drawn='';
+const frame=now=>{raf=0;clock+=last?Math.min(now-last,50):0;last=now;
+ const s=clock/1000,t=calm?1:cl(s/2.6),c=calm?0:Math.max(0,s-2.6)%9.5;
+ const e=sm(c,1.8,3.8)*(1-sm(c,5.2,7.6)),turn=sm(c,5,8.2);
  pose(e,t);
- G.rotation.set(.1+e*.1,.72+(1-out(t))*1.6-sm(p,.06,.4)*.3-sm(p,.52,.92)*(Math.PI*2-.3),-.05*(1-e));
- G.scale.setScalar(phone?.9+sm(p,.8,1)*.08:1+sm(p,.8,1)*.06);
- G.position.set(phone?0:.35,0,0);
+ G.rotation.set(.1+e*.1,.72+(1-out(t))*1.6-e*.3-turn*Math.PI*2,-.05*(1-e));
+ G.scale.setScalar(phone?.86:.96);G.position.set(phone?0:1.2,0,0);
  R.render(S,cam);
- $('word').style.transform=`translate3d(${phone?0:(.5-p)*5}%,${phone?(.5-p)*10:0}%,0)`;
- const h=1-sm(p,.03,.1);$('hero').style.opacity=h;$('hero').inert=h<.1;
- $('c1').style.opacity=sm(p,.24,.32)*(1-sm(p,.5,.57));$('c2').style.opacity=sm(p,.84,.92);
- if(on&&(t<1||cur!==tg))kick()};
+ $('word').style.transform=`translate3d(${phone?0:Math.sin(s*.35)*1.5}%,${phone?Math.sin(s*.35)*2:0}%,0)`;
+ if(on&&play)kick();else last=0};
+const icon=()=>{$('play').innerHTML=play?'<svg viewBox="0 0 16 16"><path d="M2 1h4v14H2zM10 1h4v14h-4z"/></svg>':'<svg viewBox="0 0 16 16"><path d="M3 1l12 7-12 7z"/></svg>';$('play').setAttribute('aria-label',play?'Pause animation':'Play animation')};
+$('play').onclick=()=>{play=!play;icon();kick()};icon();
 const kick=()=>{if(!raf)raf=requestAnimationFrame(frame)};
 const fit=()=>{const w=$('stage').clientWidth,h=$('stage').clientHeight;if(w===W&&h===H)return;W=w;H=h;phone=w<701;kx=phone?.52:1.15;R.setPixelRatio(Math.min(devicePixelRatio,1.75));R.setSize(W,H,false);view(W,H);kick()};
 const ro=new ResizeObserver(fit);ro.observe($('stage'));
 const io=new IntersectionObserver(e=>{on=e[0].isIntersecting;if(on)kick()});io.observe($('track'));
-addEventListener('scroll',()=>{if(on)kick()},{passive:true});
 fit();
 }
 }
