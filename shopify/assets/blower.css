@@ -9,7 +9,7 @@
 .bl-stage{position:relative;height:calc(100vh - var(--header-group-height,0px));height:calc(100svh - var(--header-group-height,0px));min-height:560px;overflow:hidden;background:radial-gradient(ellipse 85% 62% at 52% 44%,var(--bl-glow) 0%,var(--bl-bg) 42%,transparent 100%),var(--bl-deep)}
 .bl-word{position:absolute;inset:0;display:grid;place-items:center;font-weight:900;font-size:var(--bl-word,24vw);line-height:.8;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:2px color-mix(in srgb,var(--bl-text) 55%,transparent);white-space:nowrap}
 .bl-stage canvas,.bl-still{position:absolute;inset:0;width:100%;height:100%;display:block}
-.bl-still{object-fit:contain;padding:18vh 10vw;display:none}
+.bl-still{object-fit:contain;padding:18vh 10vw;display:none;mix-blend-mode:multiply}
 .no3d .bl-still{display:block}.no3d :is(canvas,.bl-play){display:none}
 .bl-top{position:absolute;inset:0;padding:32px max(5vw,20px);display:flex;flex-direction:column;justify-content:space-between;pointer-events:none}
 .bl-top h1{font-size:clamp(34px,5vw,68px);max-width:min(9em,calc(100% - 64px))}
@@ -24,7 +24,7 @@
 .bl-item:nth-child(even) .bl-shot{order:-1}
 .bl-n{font-size:clamp(76px,11vw,150px);font-weight:900;line-height:.9;color:transparent;-webkit-text-stroke:2px var(--bl-accent)}
 .bl-item h2{font-size:clamp(30px,3.6vw,48px);margin:14px 0 12px}
-.bl-item p{max-width:32em;font-size:17px;opacity:.85}
+.bl-item p{font-weight:400;max-width:32em;font-size:17px;opacity:.85}
 .bl-shot{aspect-ratio:5/4;background:#fff;border-radius:6px;overflow:hidden}
 .bl-shot :is(img,svg){width:100%;height:100%;object-fit:cover;display:block}
 .bl-end{min-height:90vh;min-height:90svh;overflow:clip;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;text-align:center;padding:60px 20px;background:radial-gradient(ellipse 80% 60% at 50% 50%,var(--bl-bg),transparent 100%),var(--bl-deep)}

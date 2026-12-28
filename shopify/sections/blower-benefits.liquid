@@ -8,6 +8,7 @@
 {{ 'blower.css' | asset_url | stylesheet_tag }}
 <style>
   {{ section.settings.font | font_face: font_display: 'swap' }}
+  {{ section.settings.font | font_modify: 'weight', '400' | font_face: font_display: 'swap' }}
   {{ bl_font | font_face: font_display: 'swap' }}
   #bl-{{ section.id }}{--bl-font:{{ section.settings.font.family }};--bl-bg:{{ section.settings.bg }};--bl-text:{{ section.settings.text }};--bl-accent:{{ section.settings.accent }};}
 </style>

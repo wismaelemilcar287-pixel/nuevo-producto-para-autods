@@ -9,6 +9,7 @@
 {{ 'blower.css' | asset_url | stylesheet_tag }}
 <style>
   {{ section.settings.font | font_face: font_display: 'swap' }}
+  {{ section.settings.font | font_modify: 'weight', '400' | font_face: font_display: 'swap' }}
   {{ bl_font | font_face: font_display: 'swap' }}
   #bl-{{ section.id }}{--bl-font:{{ section.settings.font.family }};--bl-bg:{{ section.settings.bg }};--bl-deep:{{ section.settings.deep }};--bl-text:{{ section.settings.text }};--bl-btn-text:{{ section.settings.btn_text }};--bl-glow:{{ section.settings.glow }};--bl-word:{{ section.settings.word_size }}vw;--bl-word-m:{{ section.settings.word_size_mobile }}vw;}
 </style>
