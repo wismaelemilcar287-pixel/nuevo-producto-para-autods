@@ -1,6 +1,6 @@
 {% comment %}
   Section contract.
-  Full-screen stage with a shirt that assembles in a loop. A chosen photo replaces the drawing.
+  Full-screen stage with a hoodie that assembles in a loop. A chosen photo replaces the drawing.
 {% endcomment %}
 {%- liquid
   assign bl_font = section.settings.font | font_modify: 'weight', '900' | default: section.settings.font
@@ -24,10 +24,12 @@
           <linearGradient id="ap-f-{{ section.id }}" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".02"/><stop offset=".45" stop-color="#fff" stop-opacity=".2"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></linearGradient>
         </defs>
         <g class="ap-whole" stroke-linejoin="round">
-          <g class="ap-part" style="--x:-130px;--y:-40px;--r:-38deg"><path d="M106 73C70 87 46 120 24 180L80 206 102 160Z" fill="{{ section.settings.shirt }}"/><path d="M106 73C70 87 46 120 24 180L80 206 102 160Z" fill="url(#ap-f-{{ section.id }})"/><path d="M28 170L85 196" fill="none" stroke="#fff" stroke-opacity=".28" stroke-dasharray="4 3"/></g>
-          <g class="ap-part" style="--x:130px;--y:-40px;--r:38deg"><path d="M294 73C330 87 354 120 376 180L320 206 298 160Z" fill="{{ section.settings.shirt }}"/><path d="M294 73C330 87 354 120 376 180L320 206 298 160Z" fill="url(#ap-f-{{ section.id }})"/><path d="M372 170L315 196" fill="none" stroke="#fff" stroke-opacity=".28" stroke-dasharray="4 3"/></g>
-          <g class="ap-part" style="--x:0px;--y:70px;--r:0deg"><path d="M130 62C152 92 248 92 270 62L300 76V388Q200 400 100 388V76Z" fill="{{ section.settings.shirt }}"/><path d="M130 62C152 92 248 92 270 62L300 76V388Q200 400 100 388V76Z" fill="url(#ap-f-{{ section.id }})"/><path d="M100 376Q200 388 300 376" fill="none" stroke="#fff" stroke-opacity=".28" stroke-dasharray="4 3"/><path d="M128 210C150 260 140 320 152 372M268 190C250 250 262 310 246 372M176 130C200 142 224 140 240 128" fill="none" stroke="#000" stroke-opacity=".28" stroke-width="5" stroke-linecap="round"/></g>
-          <g class="ap-part" style="--x:0px;--y:-90px;--r:14deg"><path d="M130 62C152 104 248 104 270 62L256 55C238 84 162 84 144 55Z" fill="{{ section.settings.shirt }}"/><path d="M130 62C152 104 248 104 270 62L256 55C238 84 162 84 144 55Z" fill="#fff" fill-opacity=".16"/></g>
+          <g class="ap-part" style="--x:-90px;--y:-20px;--r:-24deg"><path d="M108 92C70 104 52 150 30 326L82 338 106 214Z" fill="{{ section.settings.shirt }}"/><path d="M108 92C70 104 52 150 30 326L82 338 106 214Z" fill="url(#ap-f-{{ section.id }})"/><path d="M30 326L82 338 77 368 27 356Z" fill="{{ section.settings.shirt }}"/><path d="M30 326L82 338 77 368 27 356Z" fill="url(#ap-f-{{ section.id }})"/><path d="M41 331L38 357M54 334L50 361M67 336L63 363" fill="none" stroke="#000" stroke-opacity=".3" stroke-width="2"/><path d="M78 160C68 200 72 240 58 292" fill="none" stroke="#000" stroke-opacity=".18" stroke-width="5" stroke-linecap="round"/></g>
+          <g class="ap-part" style="--x:90px;--y:-20px;--r:24deg"><path d="M292 92C330 104 348 150 370 326L318 338 294 214Z" fill="{{ section.settings.shirt }}"/><path d="M292 92C330 104 348 150 370 326L318 338 294 214Z" fill="url(#ap-f-{{ section.id }})"/><path d="M370 326L318 338 323 368 373 356Z" fill="{{ section.settings.shirt }}"/><path d="M370 326L318 338 323 368 373 356Z" fill="url(#ap-f-{{ section.id }})"/><path d="M359 331L362 357M346 334L350 361M333 336L337 363" fill="none" stroke="#000" stroke-opacity=".3" stroke-width="2"/><path d="M322 160C332 200 328 240 342 292" fill="none" stroke="#000" stroke-opacity=".18" stroke-width="5" stroke-linecap="round"/></g>
+          <g class="ap-part" style="--x:0px;--y:80px;--r:0deg"><path d="M132 80Q200 128 268 80L296 94V380H104V94Z" fill="{{ section.settings.shirt }}"/><path d="M132 80Q200 128 268 80L296 94V380H104V94Z" fill="url(#ap-f-{{ section.id }})"/><path d="M104 380H296L290 407H110Z" fill="{{ section.settings.shirt }}"/><path d="M104 380H296L290 407H110Z" fill="url(#ap-f-{{ section.id }})"/><path d="M116 382V404 M130 382V404 M144 382V404 M158 382V404 M172 382V404 M186 382V404 M200 382V404 M214 382V404 M228 382V404 M242 382V404 M256 382V404 M270 382V404 M284 382V404" fill="none" stroke="#000" stroke-opacity=".3" stroke-width="2"/><path d="M122 180C140 212 132 240 138 262M278 180C260 212 268 240 262 262" fill="none" stroke="#000" stroke-opacity=".18" stroke-width="5" stroke-linecap="round"/></g>
+          <g class="ap-part" style="--x:0px;--y:150px;--r:0deg"><path d="M146 276H254L280 334V366H120V334Z" fill="{{ section.settings.shirt }}"/><path d="M146 276H254L280 334V366H120V334Z" fill="url(#ap-f-{{ section.id }})"/><path d="M146 276L120 334V366H280V334L254 276Z" fill="none" stroke="#000" stroke-opacity=".3" stroke-width="2"/><path d="M150 282H250M143 290L126 334M257 290L274 334" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.5" stroke-dasharray="4 3"/></g>
+          <g class="ap-part" style="--x:0px;--y:-100px;--r:0deg"><path d="M128 84C108 -8 292 -8 272 84C258 124 224 138 200 142C176 138 142 124 128 84Z" fill="{{ section.settings.shirt }}"/><path d="M128 84C108 -8 292 -8 272 84C258 124 224 138 200 142C176 138 142 124 128 84Z" fill="url(#ap-f-{{ section.id }})"/><path d="M152 82C142 18 258 18 248 82C240 106 220 120 200 124C180 120 160 106 152 82Z" fill="#000" fill-opacity=".6"/><path d="M144 84C132 8 268 8 256 84C246 112 222 126 200 131C178 126 154 112 144 84Z" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.5" stroke-dasharray="4 3"/></g>
+          <g class="ap-part" style="--x:0px;--y:-170px;--r:0deg" fill="none" stroke-linecap="round"><path d="M180 128C176 160 182 180 178 212M220 128C224 156 218 176 222 204" stroke="#fff" stroke-width="5"/><path d="M178 212V222M222 204V214" stroke="#0a0a0b" stroke-width="7"/></g>
         </g>
       </svg>
     {%- endif -%}
@@ -74,7 +76,7 @@
 {% endstylesheet %}
 {% schema %}
 {
-  "name": "Shirt hero",
+  "name": "Clothing hero",
   "tag": "section",
   "settings": [
     {
@@ -86,7 +88,7 @@
       "type": "text",
       "id": "heading",
       "label": "Heading",
-      "default": "The BrrMarket tee"
+      "default": "The BrrMarket hoodie"
     },
     {
       "type": "text",
@@ -123,14 +125,14 @@
     {
       "type": "image_picker",
       "id": "photo",
-      "label": "Shirt photo",
+      "label": "Clothing photo",
       "info": "Replaces the drawing. A photo with a transparent background looks best."
     },
     {
       "type": "color",
       "id": "shirt",
-      "label": "Color of the drawn shirt",
-      "default": "#17171a"
+      "label": "Color of the drawn hoodie",
+      "default": "#ffb400"
     },
     {
       "type": "text",
@@ -189,7 +191,7 @@
   ],
   "presets": [
     {
-      "name": "Shirt hero"
+      "name": "Clothing hero"
     }
   ]
 }
