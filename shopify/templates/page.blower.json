@@ -1,0 +1,57 @@
+{
+  "sections": {
+    "blower_hero": {
+      "type": "blower-hero",
+      "settings": {
+        "product": "cordless-turbo-blower",
+        "still": "shopify://shop_images/turbo-blower-whole.jpg"
+      }
+    },
+    "blower_benefits": {
+      "type": "blower-benefits",
+      "blocks": {
+        "b1": {
+          "type": "benefit",
+          "settings": {
+            "title": "Air where you aim it",
+            "text": "The tapered nozzle points the airflow at mirrors, wheels, grilles and vents.",
+            "image": "shopify://shop_images/turbo-blower-nozzle.jpg"
+          }
+        },
+        "b2": {
+          "type": "benefit",
+          "settings": {
+            "title": "A fan behind the cone",
+            "text": "Air runs from the fan, around the inner cone and out through one narrow opening.",
+            "image": "shopify://shop_images/turbo-blower-fan.jpg"
+          }
+        },
+        "b3": {
+          "type": "benefit",
+          "settings": {
+            "title": "No cord to drag",
+            "text": "Pick it up and walk around the car. Nothing to plug in while you work.",
+            "image": "shopify://shop_images/turbo-blower-whole.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3"
+      ],
+      "settings": {}
+    },
+    "blower_closing": {
+      "type": "blower-closing",
+      "settings": {
+        "product": "cordless-turbo-blower"
+      }
+    }
+  },
+  "order": [
+    "blower_hero",
+    "blower_benefits",
+    "blower_closing"
+  ]
+}
