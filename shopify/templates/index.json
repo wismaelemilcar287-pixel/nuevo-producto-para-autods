@@ -6,6 +6,61 @@
         "shirt": "#17171a"
       }
     },
+    "category_strip": {
+      "type": "category-strip",
+      "settings": {
+        "aria_label": "Categories",
+        "bg": "#000000",
+        "text": "#ffffff",
+        "hover": "#ffb400"
+      },
+      "blocks": {
+        "cat_all": {
+          "type": "link",
+          "settings": {
+            "label": "All"
+          }
+        },
+        "cat_hoodies": {
+          "type": "link",
+          "settings": {
+            "label": "Hoodies"
+          }
+        },
+        "cat_tees": {
+          "type": "link",
+          "settings": {
+            "label": "Tees"
+          }
+        },
+        "cat_jackets": {
+          "type": "link",
+          "settings": {
+            "label": "Jackets"
+          }
+        },
+        "cat_pants": {
+          "type": "link",
+          "settings": {
+            "label": "Pants"
+          }
+        },
+        "cat_perfumes": {
+          "type": "link",
+          "settings": {
+            "label": "Perfumes"
+          }
+        }
+      },
+      "block_order": [
+        "cat_all",
+        "cat_hoodies",
+        "cat_tees",
+        "cat_jackets",
+        "cat_pants",
+        "cat_perfumes"
+      ]
+    },
     "product_list_fa6P9H": {
       "type": "product-list",
       "blocks": {
@@ -201,6 +256,7 @@
   },
   "order": [
     "shirt_hero",
+    "category_strip",
     "product_list_fa6P9H",
     "closing"
   ]
