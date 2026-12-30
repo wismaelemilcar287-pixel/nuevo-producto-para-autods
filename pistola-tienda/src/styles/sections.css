@@ -1,0 +1,307 @@
+/* ---------- escenario 3D: canvas fijo detrás de todo el texto */
+.scene {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0;
+  display: block;
+}
+
+/* ---------- rótulos de la vista explosionada (posición por JS) */
+.callouts {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 4;
+  pointer-events: none;
+  overflow: visible;
+}
+.callouts path { fill: none; stroke: var(--ink); stroke-width: 1; }
+.callouts circle { fill: var(--glow); stroke: none; }
+.callout {
+  position: fixed;
+  left: 0;
+  top: 0;
+  visibility: hidden;
+  width: max-content;
+  max-width: min(280px, 40vw);
+  z-index: 4;
+  pointer-events: none;
+}
+.callout__n { display: block; color: var(--muted); }
+.callout__t { display: block; font-size: clamp(18px, 2vw, 26px); margin-top: 2px; }
+.callout__d { display: block; color: var(--muted); margin-top: 4px; }
+.lnm { display: block; overflow: hidden; padding: 2px 0; }
+
+/* ---------- nav */
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 2.4vw, 36px);
+  padding: 18px var(--gutter);
+  transition: transform 0.6s var(--ease-out);
+}
+.nav.is-hidden { transform: translateY(-110%); }
+.nav__brand {
+  font-family: var(--display);
+  font-stretch: 125%;
+  font-weight: 700;
+  font-size: 20px;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+  line-height: 1;
+}
+.deg { font-size: 0.5em; vertical-align: 0.9em; margin-left: 1px; }
+.nav__links { display: flex; gap: clamp(12px, 2vw, 28px); margin-left: auto; }
+.nav__links a { color: var(--muted); text-decoration: none; }
+.nav__links a:hover { color: var(--ink); }
+.nav__clock { color: var(--muted); white-space: nowrap; }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  background: #fff;
+  color: #0a0a0b;
+  border: 0;
+  border-radius: 6px;
+  padding: 12px 16px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* ---------- contador de sección */
+.counter {
+  position: fixed;
+  right: var(--gutter);
+  bottom: var(--gutter);
+  z-index: 6;
+  width: 52px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+
+/* ---------- textos comunes */
+.label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin-bottom: 18px; }
+.h2 {
+  font-size: var(--t-h2);
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  margin: 0 0 22px;
+}
+.body { color: #c9c6bf; max-width: 34ch; font-size: clamp(15px, 1.2vw, 17px); line-height: 1.5; }
+
+/* ---------- hero */
+.hero { position: relative; z-index: 3; height: 100vh; height: 100svh; min-height: 620px; }
+.hero__inner { position: absolute; inset: 0; padding: 0 var(--gutter); }
+.hero__title {
+  position: absolute;
+  left: var(--gutter);
+  bottom: clamp(120px, 20vh, 190px);
+  font-size: var(--t-hero);
+  margin: 0;
+}
+.hero__copy {
+  position: absolute;
+  right: var(--gutter);
+  bottom: clamp(120px, 20vh, 190px);
+  width: min(24vw, 340px);
+  display: grid;
+  gap: 10px;
+}
+.hero__scroll {
+  position: absolute;
+  left: 50%;
+  bottom: 28px;
+  transform: translateX(-50%);
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+/* ---------- secciones fijas (pin): el cuadro se queda quieto mientras corre el scroll */
+.pin { position: relative; z-index: 3; }
+.sticky { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.beat { position: absolute; visibility: hidden; width: min(34vw, 500px); }
+
+#giro .beat { right: var(--gutter); top: 16vh; }
+#dentro .beat { left: var(--gutter); top: 14vh; }
+#cabezal .beat { left: var(--gutter); top: 14vh; }
+#prueba .beat { left: var(--gutter); top: 14vh; }
+#base .beat { left: var(--gutter); top: 14vh; }
+
+.specline {
+  position: absolute;
+  left: var(--gutter);
+  right: var(--gutter);
+  bottom: 4vh;
+  color: var(--muted);
+}
+
+.heads {
+  position: absolute;
+  left: var(--gutter);
+  bottom: 30vh;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.heads li { color: var(--muted); opacity: 0.4; }
+.heads li.is-on { opacity: 1; color: var(--ink); }
+.head-use {
+  position: absolute;
+  left: var(--gutter);
+  bottom: 14vh;
+  max-width: 36ch;
+  font-size: clamp(16px, 1.5vw, 20px);
+  color: #c9c6bf;
+}
+
+.picks {
+  position: absolute;
+  left: var(--gutter);
+  bottom: 26vh;
+  display: grid;
+  gap: 14px;
+  max-width: min(660px, 92vw);
+}
+.pick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.pick button {
+  pointer-events: auto;
+  cursor: pointer;
+  background: var(--panel);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 12px 14px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.pick button[aria-pressed="true"] { background: #fff; color: #0a0a0b; border-color: #fff; }
+.pick__line { color: var(--muted); }
+
+/* ---------- 07 ficha: cortina crema, el producto queda arriba a la derecha */
+.ficha {
+  position: relative;
+  z-index: 0;
+  min-height: 100vh;
+  background: var(--cream);
+  color: var(--ink-dark);
+  padding: clamp(90px, 14vh, 140px) var(--gutter) clamp(70px, 12vh, 120px);
+}
+.ficha .label { color: #5b5950; }
+.ficha__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: var(--gutter);
+  align-items: start;
+}
+.ficha__buy { margin-top: 42vh; }
+.spec { width: 100%; border-collapse: collapse; margin-top: 24px; font-size: 15px; }
+.spec th,
+.spec td { border-top: 1px solid rgb(10 10 11 / 0.18); padding: 12px 0; text-align: left; vertical-align: top; }
+.spec tr:last-child th,
+.spec tr:last-child td { border-bottom: 1px solid rgb(10 10 11 / 0.18); }
+.spec th {
+  width: 38%;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #5b5950;
+  font-weight: 400;
+}
+.price { font-size: clamp(3rem, 5vw, 5rem); margin: 8px 0 18px; }
+.cta {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #0a0a0b;
+  color: #f2f0eb;
+  border: 0;
+  border-radius: 0;
+  padding: 24px 22px;
+  font-family: var(--display);
+  font-stretch: 125%;
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+}
+.cta span:last-child { font-family: var(--mono); font-size: 14px; font-weight: 400; letter-spacing: 0.05em; }
+.ficha .small { margin-top: 14px; color: #5b5950; }
+
+/* ---------- 08 dudas y pie */
+.dudas {
+  position: relative;
+  z-index: 4;
+  background: var(--bg);
+  padding: clamp(80px, 12vh, 140px) var(--gutter) 0;
+}
+.dudas__grid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: var(--gutter); }
+.dudas__h { margin-top: 6px; }
+.faq { border-top: 1px solid var(--line); }
+.faq details { border-bottom: 1px solid var(--line); }
+.faq summary {
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 22px 0;
+  cursor: pointer;
+  font-size: clamp(18px, 1.8vw, 24px);
+}
+.faq summary::-webkit-details-marker { display: none; }
+.plus { font-family: var(--mono); font-size: 22px; line-height: 1; }
+details[open] .plus { transform: rotate(45deg); }
+.faq details p { padding: 0 0 22px; color: #c9c6bf; max-width: 60ch; }
+.foot { margin-top: clamp(80px, 14vh, 140px); border-top: 1px solid var(--line); padding-top: 18px; overflow: hidden; }
+.foot__row { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; color: var(--muted); }
+.foot__mark {
+  font-size: 17.5vw;
+  line-height: 0.78;
+  white-space: nowrap;
+  text-align: center;
+  margin: 3vw 0 -2.5vw;
+}
+
+/* ---------- celular */
+@media (max-width: 760px) {
+  .nav__links, .nav__clock { display: none; }
+  .hero__title { font-size: clamp(2.4rem, 11.5vw, 5rem); bottom: 215px; }
+  .hero__copy { width: auto; left: var(--gutter); right: var(--gutter); bottom: 84px; }
+  .beat { width: calc(100vw - 2 * var(--gutter)); }
+  #giro .beat, #dentro .beat, #cabezal .beat, #prueba .beat, #base .beat { top: 9vh; left: var(--gutter); right: var(--gutter); }
+  .h2 { font-size: clamp(2.2rem, 10vw, 3.4rem); }
+  .heads { bottom: auto; top: 64vh; }
+  .head-use { bottom: 8vh; }
+  .picks { bottom: 10vh; top: auto; }
+  .specline { max-width: calc(100vw - 2 * var(--gutter) - 72px); }
+  .ficha__grid, .dudas__grid { grid-template-columns: 1fr; }
+  .ficha__buy { margin-top: 56vh; }
+  .faq summary { font-size: 18px; }
+}

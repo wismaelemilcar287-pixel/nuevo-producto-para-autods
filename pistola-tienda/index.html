@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="es" class="is-loading">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ÓRBITA° · Cepillo giratorio eléctrico con 5 cabezales</title>
+<meta name="description" content="Cepillo giratorio eléctrico inalámbrico con cinco cabezales intercambiables. US$ 24.99.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+  html.is-loading { overflow: hidden; }
+  html, body { background: #0a0a0b; }
+  .intro { position: fixed; inset: 0; z-index: 40; pointer-events: none; }
+  .intro.is-loading { z-index: 90; background: #0a0a0b; pointer-events: auto; }
+  .intro__plate { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .intro__count { opacity: 0; }
+  html.no-intro .intro { display: none; }
+</style>
+<script>setTimeout(function () { document.documentElement.classList.add('no-intro'); }, 20000);</script>
+</head>
+<body>
+<div class="intro is-loading" aria-hidden="true">
+  <canvas class="intro__plate"></canvas>
+  <p class="intro__count mono">
+    <span class="intro__line">[ <span class="intro__kb">0000</span> / <span class="intro__tot">0000</span> <span class="intro__unit">KB</span><span class="intro__hd" hidden> · HD</span> ]</span>
+    <span class="intro__line">[ <span class="intro__n">00</span> / 08 ]</span>
+  </p>
+</div>
+
+<canvas id="stage" class="scene" aria-hidden="true"></canvas>
+<svg id="callouts" class="callouts" aria-hidden="true"></svg>
+
+<header class="nav" id="nav">
+  <a class="nav__brand" href="#hero">ÓRBITA<span class="deg">°</span></a>
+  <nav class="nav__links mono" aria-label="Secciones">
+    <a href="#giro">Producto</a>
+    <a href="#cabezal">Cabezales</a>
+    <a href="#dudas">Dudas</a>
+  </nav>
+  <span class="nav__clock mono" id="clock"></span>
+  <a class="btn" href="#ficha">Comprar +</a>
+</header>
+
+<main>
+  <section class="hero" id="hero">
+    <div class="hero__inner">
+      <h1 class="hero__title display" data-split>
+        <span class="hl">CINCO</span>
+        <span class="hl">CABEZALES</span>
+        <span class="hl">UN MANGO.</span>
+      </h1>
+      <div class="hero__copy">
+        <p class="mono" data-split>Cepillo giratorio eléctrico inalámbrico.</p>
+        <p class="mono" data-split>Cinco cabezales para cocina, baño, pisos y zapatos.</p>
+        <p class="mono" data-split>Carga por USB. US$ 24.99.</p>
+      </div>
+      <p class="hero__scroll mono">[ Desplázate para explorar ]</p>
+    </div>
+  </section>
+
+  <section class="pin pin--giro" id="giro" style="height:380vh">
+    <div class="sticky">
+      <div class="beat" data-beat data-sec="giro" data-a="0.02" data-b="0.44">
+        <p class="label mono" data-split>02 — El giro</p>
+        <h2 class="h2" data-split>Un botón.<br>El cabezal gira solo.</h2>
+        <p class="body" data-split>Mango de un botón. El motor hace girar el cabezal sobre su eje; tú solo lo guías por la superficie.</p>
+      </div>
+      <div class="beat" data-beat data-sec="giro" data-a="0.5" data-b="0.94">
+        <p class="label mono" data-split>Cinco cabezales</p>
+        <h2 class="h2" data-split>Uno por superficie.</h2>
+        <p class="body" data-split>Alambre de acero, nailon, microfibra, esponja y esponja abrasiva. Cada uno para una superficie distinta.</p>
+      </div>
+      <p class="specline mono">5 cabezales · USB · Un botón · [completar] RPM · [completar] mAh</p>
+    </div>
+  </section>
+
+  <section class="pin pin--dentro" id="dentro" style="height:440vh">
+    <div class="sticky">
+      <div class="beat" data-beat data-sec="dentro" data-a="0.02" data-b="0.36">
+        <p class="label mono" data-split>03 — Por dentro</p>
+        <h2 class="h2" data-split>Motor, batería<br>y mango.</h2>
+        <p class="body" data-split>Vista de referencia: el arreglo interno todavía es de dibujo. [completar con las piezas reales del proveedor]</p>
+      </div>
+      <div class="callout" data-anchor="cabezal" data-side="r"><span class="callout__n mono">01</span><span class="callout__t display">Cabezal</span><span class="callout__d mono">Acople · 5 modelos</span></div>
+      <div class="callout" data-anchor="motor" data-side="l"><span class="callout__n mono">02</span><span class="callout__t display">Motor</span><span class="callout__d mono">Eje directo al cabezal</span></div>
+      <div class="callout" data-anchor="bateria" data-side="r"><span class="callout__n mono">03</span><span class="callout__t display">Batería</span><span class="callout__d mono">[completar] mAh</span></div>
+      <div class="callout" data-anchor="usb" data-side="l"><span class="callout__n mono">04</span><span class="callout__t display">USB</span><span class="callout__d mono">Puerto de carga</span></div>
+    </div>
+  </section>
+
+  <section class="pin pin--cabezal" id="cabezal" style="height:380vh">
+    <div class="sticky">
+      <div class="beat" data-beat data-sec="cabezal" data-a="0" data-b="1">
+        <p class="label mono" data-split>04 — Cabezales</p>
+        <h2 class="h2" data-split>Cinco cabezales,<br>cinco superficies.</h2>
+      </div>
+      <ol class="heads mono">
+        <li>01 · Alambre de acero</li>
+        <li>02 · Nailon</li>
+        <li>03 · Microfibra</li>
+        <li>04 · Esponja</li>
+        <li>05 · Esponja abrasiva</li>
+      </ol>
+      <p class="head-use" id="head-use">Sarro, óxido y grasa pegada en superficies duras.</p>
+    </div>
+  </section>
+
+  <section class="pin pin--prueba" id="prueba" style="height:320vh">
+    <div class="sticky">
+      <div class="beat" data-beat data-sec="prueba" data-a="0" data-b="1">
+        <p class="label mono" data-split>05 — Pruébalo</p>
+        <h2 class="h2" data-split>Toca un cabezal.</h2>
+        <p class="body" data-split>Cambia la superficie; el giro sigue igual. También sirve con las teclas 1 a 5.</p>
+      </div>
+      <div class="picks">
+        <p class="mono pick__line">[ Cabezal <span id="head-n">01</span> / 05 ]</p>
+        <div class="pick" role="group" aria-label="Elegir cabezal">
+          <button type="button" aria-pressed="true">01 Alambre</button>
+          <button type="button" aria-pressed="false">02 Nailon</button>
+          <button type="button" aria-pressed="false">03 Microfibra</button>
+          <button type="button" aria-pressed="false">04 Esponja</button>
+          <button type="button" aria-pressed="false">05 Abrasiva</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pin pin--base" id="base" style="height:300vh">
+    <div class="sticky">
+      <div class="beat" data-beat data-sec="base" data-a="0.22" data-b="1">
+        <p class="label mono" data-split>06 — La base</p>
+        <h2 class="h2" data-split>Abajo: carga<br>y agarre.</h2>
+        <p class="body" data-split>Puerto USB en el mango. El cable y el soporte van en la caja.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="ficha" id="ficha">
+    <div class="ficha__grid">
+      <div class="ficha__left">
+        <p class="label mono">07 — Ficha y compra</p>
+        <h2 class="h2">Lo que<br>viene en la caja.</h2>
+        <table class="spec">
+          <tbody>
+            <tr><th>Cabezales</th><td>5: alambre de acero, nailon, microfibra, esponja y esponja abrasiva</td></tr>
+            <tr><th>Soporte</th><td>Incluido</td></tr>
+            <tr><th>Material</th><td>ABS</td></tr>
+            <tr><th>Largo</th><td>233 mm (9,17 in)</td></tr>
+            <tr><th>Ancho</th><td>173 mm (6,8 in)</td></tr>
+            <tr><th>Control</th><td>Un botón · pantalla LCD</td></tr>
+            <tr><th>Carga</th><td>USB · cable incluido</td></tr>
+            <tr><th>Batería</th><td>[completar] mAh</td></tr>
+            <tr><th>Velocidad</th><td>[completar] RPM</td></tr>
+            <tr><th>Peso</th><td>[completar] g</td></tr>
+            <tr><th>Resistencia al agua</th><td>[completar]</td></tr>
+            <tr><th>Garantía</th><td>[completar]</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="ficha__buy">
+        <p class="label mono">Precio</p>
+        <p class="price display">US$ 24.99</p>
+        <button class="cta" type="button"><span>COMPRAR ÓRBITA°</span><span>US$ 24.99 +</span></button>
+        <p class="mono small">Envío: [completar] · Devolución: [completar]</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="dudas" id="dudas">
+    <div class="dudas__grid">
+      <h2 class="h2 dudas__h">Dudas.</h2>
+      <div class="faq">
+        <details>
+          <summary><span>¿Sirve en baño y cocina?</span><span class="plus">+</span></summary>
+          <p>Sí. Cambia el cabezal según la superficie: nailon para azulejo y juntas, esponja para platos.</p>
+        </details>
+        <details>
+          <summary><span>¿Se puede mojar?</span><span class="plus">+</span></summary>
+          <p>[completar: grado de protección al agua, según el proveedor].</p>
+        </details>
+        <details>
+          <summary><span>¿Cómo se carga?</span><span class="plus">+</span></summary>
+          <p>Por USB. El cable va en la caja.</p>
+        </details>
+        <details>
+          <summary><span>¿Cuánto dura la batería?</span><span class="plus">+</span></summary>
+          <p>[completar: duración con el cabezal de nailon y con el de esponja].</p>
+        </details>
+        <details>
+          <summary><span>¿Y si no me gusta?</span><span class="plus">+</span></summary>
+          <p>[completar: política de devolución y quién paga el envío de regreso].</p>
+        </details>
+        <details>
+          <summary><span>¿Cuándo llega?</span><span class="plus">+</span></summary>
+          <p>[completar: tiempo de envío a tu ciudad].</p>
+        </details>
+      </div>
+    </div>
+    <footer class="foot">
+      <div class="foot__row mono">
+        <span>ÓRBITA° · [completar razón social]</span>
+        <span>[completar RFC]</span>
+        <span>Ciudad de México</span>
+      </div>
+      <p class="foot__mark display" aria-hidden="true">ÓRBITA°</p>
+    </footer>
+  </section>
+</main>
+
+<div class="counter mono" aria-hidden="true"><span id="counter-n">01</span></div>
+
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
