@@ -1,0 +1,63 @@
+/* 04 El switch: sección fija de ~4 pantallas. El HUD sigue al vástago (motion/hud.js). */
+.switch { height: 400vh; margin-top: -100vh; }
+
+.lsw__t {
+  position: absolute;
+  right: var(--gutter);
+  top: 14vh;
+  width: min(40vw, 640px);
+  display: grid;
+  gap: 1.6rem;
+}
+
+.hud {
+  position: absolute;
+  right: var(--gutter);
+  bottom: calc(var(--gutter) * 2.4);
+  width: min(40vw, 640px);
+  display: grid;
+  gap: 1rem;
+}
+.hud__read { display: flex; gap: 0.6em; align-items: baseline; color: var(--ink); }
+.travel {
+  font-family: var(--display);
+  font-stretch: 125%;
+  font-weight: 800;
+  font-size: 1.6rem;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+
+.chart { width: 100%; height: auto; overflow: visible; }
+.chart__grid path { fill: none; stroke: var(--line); stroke-width: 1; }
+.chart__ghost { fill: none; stroke: var(--line); stroke-width: 1; }
+/* el trazo se dibuja con stroke-dashoffset como atributo (lo pone hud.js); aquí no se fija */
+.chart__line { fill: none; stroke: var(--ink); stroke-width: 1.4; }
+.chart__dot { fill: var(--glow); }
+.chart__act,
+.chart__end { opacity: 0.18; }
+.chart__act circle,
+.chart__end circle { fill: var(--glow); }
+.chart text {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  fill: var(--muted);
+}
+.chart__act text,
+.chart__end text { fill: var(--ink); }
+
+.lsw__cap {
+  position: absolute;
+  left: var(--gutter);
+  bottom: calc(var(--gutter) * 2.4);
+  color: var(--muted);
+  text-shadow: 0 0 12px var(--bg), 0 0 4px var(--bg);
+}
+
+@media (max-width: 760px) {
+  .lsw__t { left: var(--gutter); right: var(--gutter); width: auto; top: 12vh; }
+  .hud { left: var(--gutter); right: var(--gutter); width: auto; bottom: calc(var(--gutter) * 6); }
+  .lsw__cap { bottom: calc(var(--gutter) * 2.4); }
+}

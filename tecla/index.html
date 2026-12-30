@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="es" class="is-loading">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Tecla° · Teclado mecánico T75</title>
+  <meta name="description" content="Teclado mecánico de aluminio maquinado. Setenta y cinco teclas, switches lineales, 1.1 kg. Hecho en lotes de 300." />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <style>
+    /* lo mínimo de la carga, para pintar antes del CSS (ver CLAUDE.md) */
+    html.is-loading { overflow: hidden; }
+    html, body { background: #0a0a0b; }
+    .intro { position: fixed; inset: 0; z-index: 40; pointer-events: none; }
+    .intro.is-loading { z-index: 90; background: #0a0a0b; pointer-events: auto; }
+    .intro__plate { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    .intro__count { opacity: 0; }
+    html.no-intro .intro { display: none; }
+  </style>
+  <script>
+    // failsafe: si el 3D no llega en 20 s, la carga sale y la página abre sin la apertura
+    setTimeout(function () {
+      var r = document.documentElement;
+      if (r.classList.contains('is-loading')) { r.classList.remove('is-loading'); r.classList.add('no-intro'); }
+    }, 20000);
+  </script>
+</head>
+<body>
+
+  <!-- pantalla de carga: el plano del T75 (motion/loader.js) -->
+  <div class="intro is-loading" aria-hidden="true">
+    <canvas class="intro__plate"></canvas>
+    <p class="intro__count mono">
+      <span class="intro__line">[ <span class="intro__kb">0000</span> / <span class="intro__tot">0000</span> <span class="intro__unit">KB</span><span class="intro__hd" hidden> · HD</span> ]</span>
+      <span class="intro__line">[ <span class="intro__n">00</span> / 75 ]</span>
+    </p>
+  </div>
+
+  <!-- el teclado 3D: un solo canvas fijo detrás de toda la página -->
+  <canvas class="scene" aria-hidden="true"></canvas>
+  <div class="curtain" aria-hidden="true"></div>
+
+  <!-- nav: completa al principio, píldora después -->
+  <header class="nav" id="nav">
+    <a class="brand" href="#hero">Tecla<sup>°</sup></a>
+    <nav class="nav__links mono" aria-label="Principal">
+      <a href="#hero" data-go="hero:0">Nosotros</a>
+      <a href="#mergulho" data-go="mergulho:0.1">Producto</a>
+      <a href="#dudas" data-go="dudas">Dudas</a>
+    </nav>
+    <div class="nav__right">
+      <span class="nav__clock mono"><span data-time>--:--</span> CDMX | UTC−6</span>
+      <a class="btn nav__buy" href="#ficha" data-go="ficha:1">Comprar +</a>
+      <button class="sq sq--plus" type="button" data-go="ficha:1" aria-label="Comprar">+</button>
+      <button class="sq nav__menu" type="button" aria-label="Menú" aria-controls="menu" aria-expanded="false" data-menu-open>
+        <i></i><i></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- menú de pantalla completa -->
+  <div class="menu" id="menu" aria-hidden="true">
+    <ol class="menu__list">
+      <li><button class="menu__link" type="button" data-go="mergulho:0.1"><span class="menu__n">02</span>El toque</button></li>
+      <li><button class="menu__link" type="button" data-go="mergulho:0.42"><span class="menu__n">03</span>Por dentro</button></li>
+      <li><button class="menu__link" type="button" data-go="switch:0.08"><span class="menu__n">04</span>El switch</button></li>
+      <li><button class="menu__link" type="button" data-go="digite:0.1"><span class="menu__n">05</span>Pruébalo</button></li>
+      <li><button class="menu__link" type="button" data-go="lote:0.4"><span class="menu__n">06</span>El lote</button></li>
+      <li><button class="menu__link" type="button" data-go="ficha:1"><span class="menu__n">07</span>Ficha y compra</button></li>
+      <li><button class="menu__link" type="button" data-go="dudas"><span class="menu__n">08</span>Dudas</button></li>
+    </ol>
+    <button class="sq menu__close" type="button" aria-label="Cerrar menú" data-menu-close>
+      <span class="mono" aria-hidden="true">×</span>
+    </button>
+  </div>
+
+  <!-- rótulos fijos a puntos del 3D (motion/callouts.js); el orden coincide con CALLOUT_WINDOWS en app.js -->
+  <div class="callouts" aria-hidden="true">
+    <svg class="callouts__svg"></svg>
+    <div class="callout" data-anchor="forca" data-side="r">
+      <span class="callout__n">45 g</span>
+      <span class="callout__l mono">Fuerza de actuación</span>
+    </div>
+    <div class="callout" data-anchor="placa" data-side="l">
+      <span class="callout__n">0.6 mm</span>
+      <span class="callout__l mono">Placa de acero</span>
+    </div>
+    <div class="callout" data-anchor="bateria" data-side="r">
+      <span class="callout__n">6,000 mAh</span>
+      <span class="callout__l mono">Batería</span>
+    </div>
+    <div class="callout" data-anchor="cnc" data-side="l">
+      <span class="callout__n">CNC</span>
+      <span class="callout__l mono">Aluminio 6063</span>
+    </div>
+  </div>
+
+  <!-- contador de sección: 01 a 08 -->
+  <div class="count mono" aria-hidden="true">
+    <span class="count__roll"><span class="count__strip">
+      <span>01</span><span>02</span><span>03</span><span>04</span><span>05</span><span>06</span><span>07</span><span>08</span>
+    </span></span>
+  </div>
+
+  <main>
+    <!-- 00 hero: el texto son capas fijas; esta sección solo da el scroll -->
+    <section class="hero" id="hero" aria-label="Tecla° T75">
+      <div class="hero-layer hero-back" aria-hidden="true">
+        <p class="beat hero-back__t hero__title-back">
+          <span class="hl" data-split>Setenta</span><span class="hl" data-split>Y cinco</span>
+        </p>
+      </div>
+      <div class="hero-layer hero-front">
+        <div class="beat hero__title-wrap">
+          <h1 class="hero__title">
+            <span class="hl hl--top" data-split>Setenta</span><span class="hl hl--top" data-split>Y cinco</span><span class="hl" data-split>Teclas</span>
+          </h1>
+        </div>
+        <div class="beat hero__sub">
+          <p class="mono" data-split>Teclado mecánico de aluminio maquinado.</p>
+          <p class="mono" data-split>Switches lineales, 1.1 kg.</p>
+          <p class="mono" data-split>Hecho en lotes de 300.</p>
+        </div>
+        <div class="beat hero__foot">
+          <p class="mono hero__hint" data-split>[ Desplázate para explorar ]</p>
+          <p class="mono hero__soc" data-split><a href="#" aria-label="Instagram">IG</a> <a href="#" aria-label="YouTube">YT</a> <a href="#" aria-label="X">X</a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 el toque + 03 por dentro (sección fija) -->
+    <section class="pin mergulho" id="mergulho" aria-label="El toque y por dentro">
+      <div class="pin__frame">
+        <div class="layer l02 beat">
+          <div class="l02__top">
+            <p class="lbl" data-split>02 — El toque</p>
+            <h2 class="h2 h2--n" data-split>Setenta y cinco<br>veces el mismo<br>toque.</h2>
+            <p class="body" data-split>Cada tecla baja 4 mm y vuelve igual, de la primera a la última.</p>
+          </div>
+          <p class="specs mono" data-split><span>75 teclas</span><span>1.1 kg</span><span>6,000 mAh</span><span>USB-C</span><span>Bluetooth 5.3</span><span>2.4 GHz</span></p>
+        </div>
+        <div class="layer l03 beat">
+          <div class="l03__top">
+            <p class="lbl" data-split>03 — Por dentro</p>
+            <h2 class="h2--n" data-split>Cinco capas, nada de pegamento.</h2>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 el switch (sección fija) -->
+    <section class="pin switch" id="switch" aria-label="El switch">
+      <div class="pin__frame">
+        <div class="layer lsw beat">
+          <div class="lsw__t">
+            <p class="lbl" data-split>04 — El switch</p>
+            <h2 class="h2" data-split>Lineal.<br>Sin clic,<br>sin tope.</h2>
+          </div>
+          <div class="hud">
+            <p class="hud__read mono"><span class="travel">0.0</span> mm · Recorrido</p>
+            <svg class="chart" viewBox="0 0 480 170" aria-label="Gráfica de fuerza contra recorrido">
+              <g class="chart__grid">
+                <path d="M40 14 V150 H440" />
+              </g>
+              <text x="0" y="138">28 g</text>
+              <text x="0" y="46">62 g</text>
+              <text x="40" y="166">0 mm</text>
+              <text x="440" y="166" text-anchor="end">4 mm</text>
+              <path class="chart__ghost" d="M40 134.4 L440 42.6" />
+              <path class="chart__line" pathLength="1000" stroke-dasharray="1000" stroke-dashoffset="1000" d="M40 134.4 L440 42.6" />
+              <circle class="chart__dot" r="4" cx="40" cy="134.4" />
+              <g class="chart__act">
+                <circle cx="240" cy="88.5" r="3.5" />
+                <text x="252" y="112">2.0 mm · 45 g · actuación</text>
+              </g>
+              <g class="chart__end">
+                <circle cx="440" cy="42.6" r="3.5" />
+                <text x="428" y="34" text-anchor="end">4.0 mm · 62 g</text>
+              </g>
+            </svg>
+          </div>
+          <p class="lsw__cap mono">Switch L1 · lineal · lubricado a mano</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 pruébalo (sección fija) -->
+    <section class="pin digite" id="digite" aria-label="Pruébalo">
+      <div class="pin__frame">
+        <div class="layer ldg beat">
+          <div class="ldg__top">
+            <p class="lbl" data-split>05 — Pruébalo</p>
+            <p class="lbl ldg__stats">Toques <span class="taps">0000</span> · <span class="wpm">00</span> <span class="u">ppm</span></p>
+          </div>
+          <div class="typed">
+            <p class="typed__line mono"><span class="typed__txt"></span><span class="typed__cur" aria-hidden="true"></span><span class="typed__ghost" aria-hidden="true">cada tecla en su lugar</span></p>
+            <p class="typed__cap mono" data-split>[ Escribe lo que quieras — el sonido lo pones tú ]</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 el lote (sección fija) -->
+    <section class="pin lote" id="lote" aria-label="El lote">
+      <div class="pin__frame">
+        <div class="layer llo beat">
+          <div class="llo__t">
+            <p class="lbl" data-split>06 — El lote</p>
+            <h2 class="h2" data-split>Hecho en<br>lotes<br>de 300.</h2>
+            <p class="body" data-split>Cada case sale de un bloque de aluminio de 2.4 kg, después de tres horas de fresadora. El número del tuyo queda grabado abajo.</p>
+          </div>
+          <div class="odo" aria-label="Número del lote">
+            <span class="odo__col"></span><span class="odo__col"></span><span class="odo__col"></span><span class="odo__of">/300</span>
+          </div>
+          <div class="lbar" aria-hidden="true"></div>
+          <p class="lcap mono">Lote 03 · 212 de 300 reservados · envío en noviembre</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 ficha (cortina crema detrás del teclado) -->
+    <section class="ficha" id="ficha" aria-label="Ficha y compra">
+      <div class="ficha__in">
+        <div class="beat ficha__t">
+          <p class="lbl" data-split>07 — Ficha</p>
+          <h2 class="h2" data-split>Todo lo que<br>va dentro.</h2>
+        </div>
+        <div class="ficha__body">
+          <table class="spec">
+            <thead>
+              <tr><th scope="col">Componente</th><th scope="col">Material</th><th scope="col">Peso</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Case</td><td>Aluminio 6063 maquinado en CNC, anodizado grafito</td><td>610 g</td></tr>
+              <tr><td>Placa</td><td>Acero 0.6 mm</td><td>112 g</td></tr>
+              <tr><td>PCB</td><td>FR4 1.6 mm, hot-swap</td><td>58 g</td></tr>
+              <tr><td>Switches</td><td>L1 lineal, 45 g</td><td>75 × 1.8 g</td></tr>
+              <tr><td>Teclas</td><td>PBT 1.5 mm, leyenda sublimada</td><td>94 g</td></tr>
+              <tr><td>Batería</td><td>6,000 mAh</td><td>88 g</td></tr>
+              <tr class="total"><td>Total</td><td></td><td>1.1 kg</td></tr>
+            </tbody>
+          </table>
+          <a class="cta" href="#ficha"><span>Comprar Tecla°</span><span>US$ 349 +</span></a>
+          <p class="mono ficha__small">Envío gratis · 12 meses sin intereses de US$ 29.08 · garantía de 2 años</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 08 dudas (negro opaco que sube sobre el crema) -->
+    <section class="duvidas" id="dudas" aria-label="Dudas">
+      <div class="duvidas__in">
+        <h2 class="h2">Dudas.</h2>
+        <div class="faq">
+          <details>
+            <summary>¿Funciona en Mac y en Windows?</summary>
+            <p>Funciona en los dos. Mantén Fn + M para Mac y Fn + W para Windows; las teclas de Mac vienen en la caja.</p>
+          </details>
+          <details open>
+            <summary>¿Se pueden cambiar los switches?</summary>
+            <p>Sí. La placa es hot-swap: sacas el switch con la pinza que viene en la caja y pones otro, sin soldar.</p>
+          </details>
+          <details>
+            <summary>¿Cómo se conecta?</summary>
+            <p>Por cable USB-C, por Bluetooth 5.3 (hasta tres dispositivos) o con el receptor de 2.4 GHz que va guardado debajo del case.</p>
+          </details>
+          <details>
+            <summary>¿Cuánto dura la batería?</summary>
+            <p>Con la luz apagada, unas ocho semanas de oficina. Con la luz al máximo, cerca de dos. Se carga por USB-C en tres horas.</p>
+          </details>
+          <details>
+            <summary>¿Y si no me gusta?</summary>
+            <p>Tienes 30 días para devolverlo, con el envío de regreso pagado por nosotros.</p>
+          </details>
+          <details>
+            <summary>¿Cuándo llega?</summary>
+            <p>El lote 03 sale del taller en noviembre. Los pedidos hechos ahora entran en él, por orden de compra.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot" id="foot">
+    <div class="foot__row mono">
+      <span>Tecla Periféricos S.A. de C.V. · RFC TPE000000AA0</span>
+      <span>Ciudad de México · <span data-time>--:--</span></span>
+      <span><a href="#" aria-label="Instagram">IG</a> <a href="#" aria-label="YouTube">YT</a> <a href="#" aria-label="X">X</a></span>
+    </div>
+    <p class="foot__mark" data-split>Tecla°</p>
+  </footer>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
