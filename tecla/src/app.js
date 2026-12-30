@@ -167,7 +167,9 @@ gsap.ticker.add((_t, ms) => {
   stage.setVisible(pos.dudas - y > 0);         // deja de dibujar cuando las dudas cubren la pantalla
   stage.frame(ms / 1000);
 
-  const cy = pos.ficha - y;                    // la cortina crema sube con el borde de la ficha
+  // la cortina crema sube con el borde de la ficha y se queda cubriéndola hasta su final (la última pantalla de la ficha
+  // está toda sobre crema); cuando las dudas llegan, la cortina sale con ellas
+  const cy = y < pos.ficha ? pos.ficha - y : y > pos.dudas - innerHeight ? pos.dudas - innerHeight - y : 0;
   if (cy !== lastCurtain) { lastCurtain = cy; curtain.style.transform = `translate3d(0, ${cy}px, 0)`; }
 
   if (revealed) {
