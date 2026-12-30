@@ -23,9 +23,9 @@ const FRAMES = [
   ['hero', 0.5, { tilt: 0.6 }, {}],
   // 02 el toque: la cámara baja hasta rozar las teclas (mitad de abajo); la frase entra en el negro de arriba
   ['mergulho', 0.12, { az: 16, el: 11, dist: 215, tx: -70, ty: 4, tz: 34, fov: 24, sx: -0.1, sy: -0.25, tilt: 0 },
-    { az: 20, el: 14, dist: 120, tx: -40, ty: 6, tz: 30, sx: 0, sy: 0.2 }, 'io'],
+    { az: 20, el: 14, dist: 120, tx: -40, ty: 6, tz: 30, sx: 0, sy: -0.3 }, 'io'],
   ['mergulho', 0.27, { az: 24, el: 10, dist: 205, tx: -20, ty: 4, tz: 30 },
-    { az: 26, el: 13, dist: 116, tx: -10, ty: 6, tz: 28 }, 'lin'],
+    { az: 26, el: 13, dist: 116, tx: -10, ty: 6, tz: 28, sy: -0.3 }, 'lin'],
   // 03 por dentro: abre el plano mientras las capas ya se sueltan
   ['mergulho', 0.37, { az: 29, el: 24, dist: 900, tx: 0, ty: 46, tz: 0, fov: 26, sx: 0.05, sy: -0.06, ex: 0.42 },
     { az: 33, el: 27, dist: 820, ty: 60, sx: 0.08, sy: -0.03 }, 'io'],
