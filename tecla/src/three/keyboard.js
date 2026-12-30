@@ -269,11 +269,15 @@ export function buildKeyboard({ quality = 'high', renderer }) {
   function tick(dt) {
     let moving = dirty;
     const k = 900, c = 2 * Math.sqrt(k) * 0.82; // levemente subamortiguada: la tecla rebota un poco al volver
+    // sub-pasos de 1/240 s: con un cuadro lento (1/30 s) el paso único del resorte diverge y la tecla sale volando
+    const n = Math.max(1, Math.ceil(dt * 240)), h = dt / n;
     for (const st of state) {
-      const x = st.press - st.target;
-      if (Math.abs(x) < 0.002 && Math.abs(st.vel) < 0.01) { if (st.press !== st.target) { st.press = st.target; moving = true; } continue; }
-      st.vel += (-k * x - c * st.vel) * dt;
-      st.press += st.vel * dt;
+      if (Math.abs(st.press - st.target) < 0.002 && Math.abs(st.vel) < 0.01) { if (st.press !== st.target) { st.press = st.target; moving = true; } continue; }
+      for (let s = 0; s < n; s++) {
+        const x = st.press - st.target;
+        st.vel += (-k * x - c * st.vel) * h;
+        st.press += st.vel * h;
+      }
       moving = true;
     }
     if (moving) flush();
