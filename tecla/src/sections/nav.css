@@ -1,0 +1,162 @@
+/* Nav: completa al principio; después, una píldora centrada que se esconde al bajar y vuelve al subir. */
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: calc(var(--gutter) * 0.9) var(--gutter);
+  transform: translate3d(0, -130%, 0);
+  transition: transform 0.9s var(--out);
+}
+.nav.is-on { transform: translate3d(0, 0, 0); }
+
+.brand {
+  font-family: var(--display);
+  font-stretch: 125%;
+  font-weight: 600;
+  font-size: 20px;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.brand sup {
+  font-size: 0.5em;
+  vertical-align: 0.95em;
+  margin-left: 0.02em;
+}
+
+.nav__links { display: flex; gap: 2.2rem; position: absolute; left: 19vw; top: 50%; transform: translateY(-50%); }
+.nav__links a:hover { color: var(--glow); }
+.nav__right { display: flex; align-items: center; gap: 0.9rem; }
+.nav__clock { color: var(--muted); white-space: nowrap; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  height: 40px;
+  padding: 0 1.1em;
+  border-radius: 6px;
+  background: var(--ink);
+  color: var(--ink-dark);
+  font-family: var(--display);
+  font-stretch: 125%;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.sq {
+  width: 40px;
+  height: 40px;
+  background: var(--panel);
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.sq--plus {
+  display: none;
+  background: var(--ink);
+  color: var(--ink-dark);
+  font-family: var(--mono);
+  font-size: 18px;
+  line-height: 1;
+}
+.nav__menu { flex-direction: column; gap: 5px; }
+.nav__menu i { display: block; width: 16px; height: 1.5px; background: var(--ink); }
+
+/* píldora */
+.nav.is-pill {
+  left: 50%;
+  right: auto;
+  top: 14px;
+  width: max-content;
+  padding: 6px 6px 6px 18px;
+  gap: 1.1rem;
+  background: var(--panel);
+  border-radius: 999px;
+  transform: translate3d(-50%, 0, 0);
+}
+.nav.is-pill.is-hidden { transform: translate3d(-50%, -220%, 0); }
+.nav.is-pill .nav__links,
+.nav.is-pill .nav__clock,
+.nav.is-pill .nav__buy { display: none; }
+.nav.is-pill .sq--plus { display: grid; }
+.nav.is-pill .nav__menu { background: var(--bg); }
+
+/* contador de sección: los dígitos ruedan por tiempo en una columna recortada */
+.count {
+  position: fixed;
+  right: var(--gutter);
+  bottom: var(--gutter);
+  z-index: 4;
+  width: 48px;
+  height: 48px;
+  background: var(--panel);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  font-family: var(--mono);
+  font-size: 13px;
+  letter-spacing: 0.05em;
+  pointer-events: none;
+}
+.count__roll { display: block; height: 1em; line-height: 1; overflow: clip; }
+.count__strip { display: block; height: 8em; }
+.count__strip span { display: block; height: 1em; line-height: 1; text-align: center; }
+
+/* cortina crema de la ficha: va debajo del canvas, así el teclado pasa por delante */
+.curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background: var(--cream);
+  transform: translate3d(0, 100vh, 0);
+  will-change: transform;
+}
+
+/* menú de pantalla completa, con cortina que baja */
+.menu {
+  position: fixed;
+  inset: 0;
+  z-index: 35;
+  background: var(--bg);
+  display: flex;
+  align-items: center;
+  padding: 0 var(--gutter);
+  transform: translate3d(0, -100%, 0);
+  visibility: hidden;
+  transition: transform 0.9s var(--io), visibility 0s linear 0.9s;
+}
+.menu.is-open {
+  transform: translate3d(0, 0, 0);
+  visibility: visible;
+  transition: transform 0.9s var(--io), visibility 0s;
+}
+.menu__list { display: grid; gap: 0.1rem; }
+.menu__link {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  font-family: var(--display);
+  font-stretch: 125%;
+  font-weight: 800;
+  font-size: clamp(2.4rem, 6.4vw, 6.4rem);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+}
+.menu__link:hover { color: var(--glow); }
+.menu__n { font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; color: var(--muted); }
+.menu__close { position: absolute; top: calc(var(--gutter) * 0.9); right: var(--gutter); }
+
+@media (max-width: 760px) {
+  .nav__links { display: none; }
+  .nav__clock { display: none; }
+}

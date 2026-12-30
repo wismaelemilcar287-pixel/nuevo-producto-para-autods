@@ -1,0 +1,27 @@
+/* Pantalla de carga: el plano del T75 en líneas y el contador en mono (ver motion/loader.js). */
+.intro { position: fixed; inset: 0; z-index: 40; pointer-events: none; }
+.intro.is-loading { z-index: 90; background: #0a0a0b; pointer-events: auto; }
+.intro__plate { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+.intro__count {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--gutter) * 1.6);
+  transform: translateX(-50%);
+  display: grid;
+  justify-items: center;
+  white-space: nowrap;
+  color: var(--ink);
+  opacity: 0;
+}
+/* las dos líneas comparten celda: la de los KB rueda hacia arriba y la de los 75 sube desde abajo */
+.intro__line {
+  grid-area: 1 / 1;
+  display: block;
+  overflow: clip;
+  padding: 0.35em 0;
+}
+.intro__line:nth-child(2) { transform: translateY(140%); }
+.intro__hd[hidden] { display: none; }
+
+html.no-intro .intro { display: none; }

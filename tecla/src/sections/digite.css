@@ -1,0 +1,72 @@
+/* 05 Pruébalo: sección fija de ~3 pantallas. El teclado queda plano en la mitad de abajo; el texto va arriba. */
+.digite { height: 300vh; margin-top: -100vh; }
+
+.ldg__top {
+  position: absolute;
+  left: var(--gutter);
+  right: var(--gutter);
+  top: calc(var(--gutter) * 2.4);
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+}
+.ldg__stats { color: var(--ink); }
+.taps, .wpm { color: var(--ink); }
+
+.typed {
+  position: absolute;
+  left: var(--gutter);
+  right: var(--gutter);
+  top: 30vh;
+  display: grid;
+  justify-items: center;
+  gap: 1.6rem;
+  text-align: center;
+}
+.typed__line {
+  position: relative;
+  min-height: 1.3em;
+  max-width: 100%;
+  font-family: var(--mono);
+  font-size: clamp(1.4rem, 3.6vw, 3.4rem);
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+  text-transform: none;
+  white-space: pre;
+  color: var(--ink);
+}
+.typed__txt { white-space: pre; }
+.typed__cur {
+  display: inline-block;
+  width: 0.55em;
+  height: 1em;
+  margin-left: 0.05em;
+  vertical-align: -0.12em;
+  background: var(--ink);
+  animation: blink 1s steps(1) infinite;
+}
+/* fantasma: se ve solo mientras la línea está vacía */
+.typed__ghost {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  color: var(--muted);
+  pointer-events: none;
+  text-align: center;
+  white-space: pre;
+}
+.typed__txt:empty ~ .typed__ghost { opacity: 1; }
+.typed__txt:not(:empty) ~ .typed__ghost { opacity: 0; }
+.typed__cap { color: var(--muted); }
+
+@keyframes blink { 50% { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .typed__cur { animation: none; }
+}
+@media (max-width: 760px) {
+  .typed { top: 22vh; }
+  .typed__line { font-size: 1.5rem; }
+}

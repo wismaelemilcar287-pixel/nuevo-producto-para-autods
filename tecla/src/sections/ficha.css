@@ -1,0 +1,85 @@
+/* 07 Ficha: la cortina crema va detrás del teclado (ver .curtain); aquí el texto va en negro. */
+.ficha {
+  position: relative;
+  z-index: 2;
+  color: var(--ink-dark);
+  padding: 0 var(--gutter);
+}
+.ficha__in {
+  min-height: 190vh;
+  padding-top: 16vh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: var(--gutter);
+  align-items: start;
+}
+.ficha__t { display: grid; gap: 1.4rem; }
+.ficha .lbl { color: #6c675d; }
+
+.ficha__body {
+  grid-column: 2;
+  grid-row: 1;
+  margin-top: 58vh;
+  display: grid;
+  gap: 1.6rem;
+}
+
+.spec { width: 100%; border-top: 1px solid rgb(10 10 11 / 0.9); }
+.spec th,
+.spec td {
+  padding: 0.9em 0;
+  border-bottom: 1px solid rgb(10 10 11 / 0.22);
+  text-align: left;
+  vertical-align: top;
+  font-size: 0.95rem;
+}
+.spec th {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #6c675d;
+}
+.spec td:last-child,
+.spec th:last-child { text-align: right; white-space: nowrap; }
+.spec td:last-child { font-family: var(--mono); font-size: 0.85rem; }
+.spec .total td { font-family: var(--display); font-stretch: 125%; font-weight: 800; font-size: 1.1rem; text-transform: uppercase; letter-spacing: -0.02em; }
+
+/* CTA: negro, rectangular, ancho completo; en el hover la luz azul lo llena desde la izquierda */
+.cta {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 76px;
+  padding: 0 1.4em;
+  background: var(--ink-dark);
+  color: var(--ink);
+  font-family: var(--display);
+  font-stretch: 125%;
+  font-weight: 800;
+  font-size: clamp(1rem, 1.5vw, 1.25rem);
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+.cta::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--glow);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.6s var(--out);
+}
+.cta:hover::before { transform: scaleX(1); }
+.cta:hover { color: var(--ink-dark); }
+.cta > span { position: relative; }
+
+.ficha__small { color: #6c675d; }
+
+@media (max-width: 760px) {
+  .ficha__in { grid-template-columns: 1fr; min-height: 0; padding-top: 14vh; }
+  .ficha__body { grid-column: 1; margin-top: 4vh; }
+}

@@ -1,0 +1,32 @@
+/* Pie: una fila en mono y el nombre en display de margen a margen, cortado por el borde de abajo. */
+.foot {
+  position: relative;
+  z-index: 2;
+  background: var(--bg);
+  color: var(--ink);
+  padding: 0 var(--gutter);
+  border-top: 1px solid var(--line);
+  overflow: hidden;
+}
+.foot__row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.6rem 2rem;
+  padding: 1.2rem 0;
+  color: var(--muted);
+}
+.foot__row a:hover { color: var(--glow); }
+
+.foot__mark {
+  font-family: var(--display);
+  font-stretch: 125%;
+  font-weight: 800;
+  font-size: 21.5vw;
+  line-height: 0.78;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  text-align: center;
+  margin: 1vw 0 -0.14em;
+}

@@ -1,0 +1,19 @@
+/* Tokens del sitio (los mismos de CLAUDE.md). El azul de abajo de las teclas es el único acento. */
+:root {
+  --bg: #0a0a0b;
+  --ink: #f2f0eb;
+  --muted: #8f8d88;
+  --panel: #151517;
+  --cream: #ebe6da;
+  --ink-dark: #0a0a0b;
+  --glow: #cfe0ff;
+  --line: rgb(242 240 235 / 0.16);
+  --display: 'Archivo Variable', 'Archivo', system-ui, sans-serif;
+  --mono: 'Geist Mono Variable', 'Geist Mono', ui-monospace, monospace;
+  --t-hero: clamp(3.4rem, 6.9vw, 8.4rem);
+  --t-h2: clamp(2.6rem, 5.1vw, 6rem);
+  --gutter: clamp(1rem, 1.8vw, 2rem);
+  --out: cubic-bezier(0.16, 1, 0.3, 1);   /* expo.out: entradas */
+  --in: cubic-bezier(0.7, 0, 0.84, 0);    /* power3.in: salidas */
+  --io: cubic-bezier(0.76, 0, 0.24, 1);   /* expo.inOut: cortinas */
+}
