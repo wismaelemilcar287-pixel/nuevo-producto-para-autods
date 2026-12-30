@@ -19,7 +19,7 @@ const EASES = { io, out: outQ, in: inQ, lin };
 // al final; hero → 0..1 por su propia altura; ficha → 0 cuando su borde superior entra por abajo, 1 cuando llega arriba.
 const FRAMES = [
   ['hero', 0, { az: 31, el: 33, dist: 640, tx: 4, ty: 0, tz: 6, fov: 26, sx: 0.115, sy: 0.085, tilt: 1 },
-    { az: 24, el: 56, dist: 430, sx: -0.035, sy: 0.02 }],
+    { az: 24, el: 56, dist: 600, sx: 0, sy: 0.02 }],
   ['hero', 0.5, { tilt: 0.6 }, {}],
   // 02 el toque: la cámara baja hasta rozar las teclas (mitad de abajo); la frase entra en el negro de arriba
   ['mergulho', 0.12, { az: 16, el: 11, dist: 215, tx: -70, ty: 4, tz: 34, fov: 24, sx: -0.1, sy: -0.25, tilt: 0 },
