@@ -1,0 +1,30 @@
+{
+  "name": "Techados Ejemplo",
+  "category": "Techados",
+  "city": "Ciudad Demo",
+  "tagline": "Reparaciones y techos nuevos con garantía por escrito.",
+  "phone": "+1 555 010 0100",
+  "address": "Calle Ejemplo 123, Ciudad Demo",
+  "hours": ["Lun–Vie: 8:00–18:00", "Sáb: 9:00–13:00", "Dom: cerrado"],
+  "rating": 4.8,
+  "reviewCount": 37,
+  "services": [
+    "Reparación de goteras",
+    "Techos nuevos",
+    "Inspecciones",
+    "Canaletas y bajantes"
+  ],
+  "reviews": [
+    {
+      "author": "Cliente de ejemplo",
+      "rating": 5,
+      "text": "Llegaron el mismo día y explicaron todo antes de empezar."
+    },
+    {
+      "author": "Otro cliente de ejemplo",
+      "rating": 5,
+      "text": "Precio justo y trabajo limpio. Lo recomiendo."
+    }
+  ],
+  "color": "#b45309"
+}
