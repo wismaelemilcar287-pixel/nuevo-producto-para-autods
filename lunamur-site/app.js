@@ -76,6 +76,14 @@
     }
   });
 
+  // "Open" button: opens the envelope and brings it into view.
+  $('open-btn').addEventListener('click', function () {
+    envelope.classList.add('open');
+    envelope.setAttribute('aria-pressed', 'true');
+    envelope.setAttribute('aria-label', 'Cerrar sobre');
+    envelope.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+
   // Editor submit: there is no backend in this demo, so it only previews the letter.
   $('editor').addEventListener('submit', function (e) {
     e.preventDefault();
