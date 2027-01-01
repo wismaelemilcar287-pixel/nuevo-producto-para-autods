@@ -2,10 +2,10 @@
 
 ## Estado
 
-- **Filas listas:** 98 de 500 (27 en Ohio, 14 en Atlanta, 17 en Nueva York, 13 en California, 14 en Texas y 13 en Idaho). No llegué a 500.
+- **Filas listas:** 123 de 500 (27 en Ohio, 14 en Atlanta, 17 en Nueva York, 13 en California, 14 en Texas, 13 en Idaho y 25 en Florida). No llegué a 500.
 - **Sector:** techadores (roofing), como en el video.
-- **Ciudades cubiertas:** Columbus, Cincinnati, Dayton, Akron, Toledo y Cleveland (Ohio); Atlanta, Marietta, Decatur, Alpharetta, Roswell, Kennesaw y Smyrna (Georgia); Brooklyn, Queens, Bronx y Staten Island (Nueva York); Los Ángeles, San Diego y Sacramento (California); Houston, Dallas-Fort Worth, San Antonio y Austin (Texas); Boise, Idaho Falls, Nampa y Meridian (Idaho).
-- **Archivos:** `ohio-roofing-leads.csv` (Ohio) y `atlanta-roofing-leads.csv` (Atlanta y suburbios) y `new-york-roofing-leads.csv` (Nueva York), `california-roofing-leads.csv`, `texas-roofing-leads.csv` e `idaho-roofing-leads.csv`. Cada fila incluye el teléfono, la fuente, el estado y el mensaje en inglés.
+- **Ciudades cubiertas:** Columbus, Cincinnati, Dayton, Akron, Toledo y Cleveland (Ohio); Atlanta, Marietta, Decatur, Alpharetta, Roswell, Kennesaw y Smyrna (Georgia); Brooklyn, Queens, Bronx y Staten Island (Nueva York); Los Ángeles, San Diego y Sacramento (California); Houston, Dallas-Fort Worth, San Antonio y Austin (Texas); Boise, Idaho Falls, Nampa y Meridian (Idaho); Miami, Tampa, Orlando, Jacksonville, Fort Lauderdale, West Palm Beach y Clearwater (Florida).
+- **Archivos:** `ohio-roofing-leads.csv` (Ohio) y `atlanta-roofing-leads.csv` (Atlanta y suburbios) y `new-york-roofing-leads.csv` (Nueva York), `california-roofing-leads.csv`, `texas-roofing-leads.csv` e `idaho-roofing-leads.csv` y `florida-roofing-leads.csv`. Cada fila incluye el teléfono, la fuente, el estado y el mensaje en inglés.
 
 ## Antes de llamar o escribir
 
