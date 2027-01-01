@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tu marca — Cartas de amor animadas y sorpresas de cumpleaños</title>
+  <meta name="description" content="Crea una carta de amor animada en un solo enlace: un sobre sellado, tus palabras y un final especial.">
+  <meta property="og:title" content="Tu marca — Cartas de amor animadas">
+  <meta property="og:description" content="Un sobre sellado, tus palabras y un final especial, en un solo enlace.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=DM+Sans:wght@400;500;700&family=Playfair+Display:ital,wght@0,700;1,400;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="logo" href="#">Tu marca</a>
+    <nav aria-label="Principal">
+      <a href="#como">Cómo funciona</a>
+      <a href="#ejemplos">Ejemplos</a>
+      <a href="#galaxia">Galaxia</a>
+    </nav>
+    <a class="btn btn-sm" href="#crear">Crear ahora</a>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero">
+    <div class="wrap hero-in">
+      <div class="hero-copy">
+        <p class="eyebrow">Para esa persona especial</p>
+        <h1>Regala una <em>emoción</em>, no solo un mensaje</h1>
+        <p class="lead">Una carta de amor animada en un solo enlace: un sobre con su nombre, tus palabras y un final que no se olvida. Un regalo que no se pierde, aunque estés lejos.</p>
+        <div class="cta">
+          <a class="btn" href="#crear">Crear una emoción</a>
+          <a class="btn btn-ghost" href="#ejemplos">Ver ejemplos</a>
+        </div>
+      </div>
+
+      <div class="hero-art">
+        <div class="envelope" id="envelope" role="button" tabindex="0" aria-pressed="false" aria-label="Abrir sobre">
+          <div class="env-back"></div>
+          <div class="letter">
+            <p class="l-name" id="v-name">Para ti</p>
+            <p class="l-msg" id="v-msg">Tus palabras aparecerán aquí…</p>
+          </div>
+          <div class="env-front"></div>
+          <div class="env-flap"></div>
+          <div class="seal" aria-hidden="true">♥</div>
+        </div>
+        <p class="hint">Toca el sobre para abrirlo</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="ejemplos">
+    <div class="wrap">
+      <h2>Mira tres emociones terminadas</h2>
+      <p class="sub">Ábrela, tócala y luego crea la tuya a partir del ejemplo.</p>
+      <div class="grid3">
+        <article class="card">
+          <span class="tag">❤️ Amor</span>
+          <h3>Carta de aniversario</h3>
+          <p>Sobre sellado, palabras que aparecen párrafo a párrafo y un final con fotos.</p>
+          <a class="btn btn-sm" href="#crear">Usar esta plantilla</a>
+        </article>
+        <article class="card">
+          <span class="tag">🎂 Cumpleaños</span>
+          <h3>Sorpresa de cumpleaños</h3>
+          <p>Una cuenta regresiva, un mensaje de voz y un final con confeti.</p>
+          <a class="btn btn-sm" href="#crear">Usar esta plantilla</a>
+        </article>
+        <article class="card">
+          <span class="tag">✨ Personalizado</span>
+          <h3>Desde cero</h3>
+          <p>Elige colores, tipografía y el final que quieras. Tu idea, tu ritmo.</p>
+          <a class="btn btn-sm" href="#crear">Empezar en blanco</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="como">
+    <div class="wrap">
+      <h2>Un ritual de un minuto</h2>
+      <p class="sub">Del sobre al final, cada paso pensado para valer una captura.</p>
+      <ol class="steps">
+        <li>
+          <span class="num">01</span>
+          <h3>El sobre no se abre, se rompe</h3>
+          <p>El sello de cera se quiebra en fragmentos y el teléfono lo transmite en la palma de la mano.</p>
+        </li>
+        <li>
+          <span class="num">02</span>
+          <h3>La tinta aparece mientras lee</h3>
+          <p>Tus palabras surgen párrafo a párrafo, como si se escribieran en ese momento. Tú eliges la letra.</p>
+        </li>
+        <li>
+          <span class="num">03</span>
+          <h3>Puede volver cuando quiera</h3>
+          <p>La emoción vive en un enlace corto. Puede abrirla de nuevo desde cualquier teléfono y a cualquier distancia.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="galaxy-sec" id="galaxia">
+    <div class="wrap split">
+      <div class="galaxy" id="galaxy" aria-hidden="true" title="Toca para pausar"></div>
+      <div>
+        <span class="tag tag-new">Nuevo</span>
+        <h2>Galaxia de amor</h2>
+        <p>Una galaxia de «te quiero» en todos los idiomas que gira lentamente. Toca para detenerla y verla de cerca.</p>
+        <a class="btn" href="#crear">Crear una galaxia</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section editor-sec" id="crear">
+    <div class="wrap editor">
+      <div>
+        <h2>Crea la tuya</h2>
+        <p class="sub">Escribe el nombre y tu mensaje. La carta se actualiza mientras escribes.</p>
+        <form id="editor" class="form">
+          <label>
+            Nombre de la persona
+            <input id="in-name" name="name" maxlength="30" placeholder="Ej. Ana" autocomplete="off">
+          </label>
+          <label>
+            Tu mensaje
+            <textarea id="in-msg" name="msg" rows="6" maxlength="400" placeholder="Escribe lo que sientes…"></textarea>
+          </label>
+          <button class="btn" type="submit">Ver mi emoción</button>
+          <p class="note" id="note" role="status"></p>
+        </form>
+      </div>
+      <div>
+        <div class="paper" aria-label="Vista previa de la carta">
+          <p class="p-name" id="p-name">Para ti</p>
+          <p class="p-msg" id="p-msg">Tus palabras aparecerán aquí…</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <span class="logo">Tu marca</span>
+    <nav aria-label="Legal">
+      <a href="#">Términos</a>
+      <a href="#">Privacidad</a>
+      <a href="#">Cookies</a>
+      <a href="#">Reembolsos</a>
+    </nav>
+    <a href="mailto:hola@tu-dominio.com">hola@tu-dominio.com</a>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
