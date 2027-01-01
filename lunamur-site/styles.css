@@ -8,6 +8,7 @@
   --gold-2: #f4c55a;
   --lav: #bcaae8;
   --display: #3b2f9a;
+  --letter-blue: #2b4bb3;
   --muted: #4b4870;
   --shadow: 4px 4px 0 var(--ink);
   --radius: 16px;
@@ -172,8 +173,8 @@ a { color: inherit; }
   top: 26px;
   height: 190px;
   background: var(--paper);
-  color: var(--ink);
-  border: 2px solid var(--ink);
+  color: var(--letter-blue);
+  border: 2px solid var(--letter-blue);
   border-radius: 6px;
   padding: 16px 18px;
   z-index: 2;
@@ -229,7 +230,7 @@ a { color: inherit; }
   font-family: "Caveat", cursive;
   font-size: 1.6rem;
   font-weight: 700;
-  color: var(--display);
+  color: var(--letter-blue);
   margin: 0 0 6px;
 }
 .l-msg {
@@ -443,17 +444,18 @@ textarea { resize: vertical; }
   width: min(760px, 100%);
   min-height: 60vh;
   background-color: var(--paper);
-  background-image: repeating-linear-gradient(transparent 0 47px, #e7e0f5 47px 48px);
-  border: 2px solid var(--ink);
+  background-image: repeating-linear-gradient(transparent 0 47px, #cfdbf5 47px 48px);
+  border: 2px solid var(--letter-blue);
   border-radius: 12px;
-  box-shadow: 6px 6px 0 var(--ink);
+  box-shadow: 6px 6px 0 var(--letter-blue);
+  color: var(--letter-blue);
   padding: clamp(24px, 6vw, 56px);
 }
 .lv-name {
   font-family: "Caveat", cursive;
   font-size: clamp(2.2rem, 7vw, 3.2rem);
   font-weight: 700;
-  color: var(--display);
+  color: var(--letter-blue);
   line-height: 48px;
   margin: 0;
 }
@@ -461,17 +463,18 @@ textarea { resize: vertical; }
   font-family: "Caveat", cursive;
   font-size: clamp(1.7rem, 5vw, 2.3rem);
   line-height: 48px;
-  color: var(--ink);
+  color: var(--letter-blue);
   white-space: pre-line;
   word-break: break-word;
   margin: 0;
 }
 .paper {
   background-color: var(--paper);
-  background-image: repeating-linear-gradient(transparent 0 33px, #e7e0f5 33px 34px);
-  border: 2px solid var(--ink);
+  background-image: repeating-linear-gradient(transparent 0 33px, #cfdbf5 33px 34px);
+  border: 2px solid var(--letter-blue);
   border-radius: 12px;
-  box-shadow: var(--shadow);
+  box-shadow: 4px 4px 0 var(--letter-blue);
+  color: var(--letter-blue);
   padding: 28px;
   min-height: 320px;
   max-height: 560px;
@@ -481,7 +484,7 @@ textarea { resize: vertical; }
   font-family: "Caveat", cursive;
   font-size: 2rem;
   font-weight: 700;
-  color: var(--display);
+  color: var(--letter-blue);
   margin: 0 0 10px;
 }
 .p-msg {
@@ -516,14 +519,14 @@ textarea { resize: vertical; }
 .lv-paper {
   position: relative;
   background-image:
-    linear-gradient(to bottom, transparent calc(50% - 1px), rgba(29, 27, 63, .08) 50%, transparent calc(50% + 1px)),
-    repeating-linear-gradient(transparent 0 47px, #e7e0f5 47px 48px);
+    linear-gradient(to bottom, transparent calc(50% - 1px), rgba(43, 75, 179, .14) 50%, transparent calc(50% + 1px)),
+    repeating-linear-gradient(transparent 0 47px, #cfdbf5 47px 48px);
 }
 .paper {
   position: relative;
   background-image:
-    linear-gradient(to bottom, transparent calc(50% - 1px), rgba(29, 27, 63, .08) 50%, transparent calc(50% + 1px)),
-    repeating-linear-gradient(transparent 0 33px, #e7e0f5 33px 34px);
+    linear-gradient(to bottom, transparent calc(50% - 1px), rgba(43, 75, 179, .14) 50%, transparent calc(50% + 1px)),
+    repeating-linear-gradient(transparent 0 33px, #cfdbf5 33px 34px);
 }
 .lv-paper::before,
 .lv-paper::after,
@@ -531,7 +534,7 @@ textarea { resize: vertical; }
 .paper::after {
   content: "❄";
   position: absolute;
-  color: #e7a1b4;
+  color: var(--letter-blue);
   line-height: 1;
   pointer-events: none;
 }
@@ -541,13 +544,13 @@ textarea { resize: vertical; }
 .paper::after { bottom: 14px; left: 18px; font-size: 1.3rem; opacity: .8; }
 .lv-name {
   display: inline-block;
-  border-bottom: 2px dashed #e7a1b4;
+  border-bottom: 2px dashed var(--letter-blue);
 }
 .lv-sign {
   font-family: "Caveat", cursive;
   font-size: clamp(1.5rem, 4.5vw, 2rem);
   line-height: 48px;
-  color: var(--display);
+  color: var(--letter-blue);
   text-align: right;
   margin: 24px 0 0;
 }
