@@ -552,6 +552,44 @@ textarea { resize: vertical; }
   margin: 24px 0 0;
 }
 
+/* Recipient story: envelope, letter, galaxy and final message */
+.story {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background:
+    radial-gradient(ellipse at 70% 30%, #2a2470 0, transparent 55%),
+    linear-gradient(180deg, var(--night), var(--night-2));
+  color: var(--cream);
+  overflow: auto;
+  padding: 88px 16px 40px;
+}
+.story[hidden],
+.st[hidden] { display: none; }
+.st {
+  width: min(760px, 100%);
+  min-height: calc(100vh - 128px);
+  margin: 0 auto;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 22px;
+  text-align: center;
+}
+.st-kicker { color: #d9d4f2; margin: 0; font-size: 1.05rem; }
+.st .lv-paper { width: 100%; text-align: left; }
+.st-final-name {
+  font-family: "Playfair Display", Georgia, serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: clamp(2.6rem, 11vw, 5.5rem);
+  line-height: 1.05;
+  color: var(--gold-2);
+  text-shadow: 4px 4px 0 var(--ink);
+  margin: 0;
+}
+.galaxy.burst { animation-duration: .5s; opacity: 0; transition: opacity 1s ease; }
+
 /* Animations */
 @keyframes float {
   0%, 100% { transform: translateY(0); }

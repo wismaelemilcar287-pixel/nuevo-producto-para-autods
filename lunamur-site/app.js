@@ -198,11 +198,94 @@
       inMsg.value = data.message || '';
       onMessageInput();
       document.body.classList.add('recipient');
+      startStory(data.name || '', data.message || '');
       hint.textContent = 'Toca el sobre para abrirlo' + (data.name ? ', ' + data.name : '');
     }).catch(function () {
       hint.textContent = 'Esta carta no se pudo abrir ahora. Inténtalo más tarde.';
     });
   }
+
+  // Recipient story (opened from a link): envelope, letter, galaxy and final message.
+  var story = $('story');
+  var stEnv = $('st-env');
+  var stEnvOpened = false;
+  var stGalaxy = $('st-galaxy');
+  var galaxyFilled = false;
+  var bursting = false;
+
+  function showStage(name) {
+    var sections = story.querySelectorAll('.st');
+    for (var i = 0; i < sections.length; i++) {
+      sections[i].hidden = sections[i].getAttribute('data-stage') !== name;
+    }
+  }
+
+  function startStory(name, message) {
+    var title = name ? 'Para ' + name : 'Para ti';
+    setText('st-env-name', title);
+    setText('st-env-msg', message);
+    setText('st-paper-name', title);
+    setText('st-paper-msg', message);
+    setText('st-galaxy-name', name || 'Para ti');
+    setText('st-final-name', name ? 'Te quiero, ' + name : 'Te quiero');
+    stEnv.classList.remove('open');
+    stEnvOpened = false;
+    setText('st-hint', 'Toca el sobre para abrirlo');
+    story.hidden = false;
+    document.body.style.overflow = 'hidden';
+    showStage('envelope');
+  }
+
+  function openStoryEnvelope() {
+    if (stEnvOpened) return;
+    stEnvOpened = true;
+    stEnv.classList.add('open');
+    setText('st-hint', 'Abriendo…');
+    setTimeout(function () { showStage('letter'); }, 1400);
+  }
+
+  function fillStoryGalaxy() {
+    if (galaxyFilled) return;
+    galaxyFilled = true;
+    for (var j = 0; j < total; j++) {
+      var s = document.createElement('span');
+      s.textContent = words[j % words.length];
+      s.style.setProperty('--a', ((j * GOLDEN_ANGLE) % 360) + 'deg');
+      s.style.setProperty('--d', (40 + (j / total) * 160) + 'px');
+      s.style.setProperty('--s', (13 + (j % 3) * 4) + 'px');
+      stGalaxy.appendChild(s);
+    }
+  }
+
+  function burstGalaxy() {
+    if (bursting) return;
+    bursting = true;
+    stGalaxy.classList.add('burst');
+    setTimeout(function () {
+      stGalaxy.classList.remove('burst');
+      bursting = false;
+      showStage('final');
+    }, 1000);
+  }
+
+  stEnv.addEventListener('click', openStoryEnvelope);
+  stEnv.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      openStoryEnvelope();
+    }
+  });
+  $('st-gift').addEventListener('click', function () {
+    fillStoryGalaxy();
+    showStage('galaxy');
+  });
+  stGalaxy.addEventListener('click', burstGalaxy);
+  $('st-tap').addEventListener('click', burstGalaxy);
+  $('st-again').addEventListener('click', function () { showStage('letter'); });
+  $('st-close').addEventListener('click', function () {
+    story.hidden = true;
+    document.body.style.overflow = '';
+  });
 
   var recvMatch = /^#(?:open|c)-([a-z0-9]{8,40})$/.exec(location.hash);
   if (recvMatch) loadLetter(recvMatch[1]);

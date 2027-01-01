@@ -174,6 +174,49 @@
   </div>
 </footer>
 
+<div class="story" id="story" hidden>
+  <button class="lv-close" id="st-close" type="button" aria-label="Cerrar">←</button>
+
+  <section class="st" data-stage="envelope">
+    <p class="st-kicker">Tienes una carta</p>
+    <div class="envelope" id="st-env" role="button" tabindex="0" aria-label="Abrir el sobre">
+      <div class="env-back"></div>
+      <div class="letter">
+        <p class="l-name" id="st-env-name"></p>
+        <p class="l-msg" id="st-env-msg"></p>
+      </div>
+      <div class="env-front"></div>
+      <div class="env-flap"></div>
+      <div class="seal" aria-hidden="true">♥</div>
+    </div>
+    <p class="hint" id="st-hint">Toca el sobre para abrirlo</p>
+  </section>
+
+  <section class="st" data-stage="letter" hidden>
+    <article class="lv-paper">
+      <p class="lv-name" id="st-paper-name"></p>
+      <p class="lv-msg" id="st-paper-msg"></p>
+      <p class="lv-sign">con amor</p>
+    </article>
+    <button class="btn btn-open" id="st-gift" type="button">Abrir mi regalo 🎁</button>
+  </section>
+
+  <section class="st" data-stage="galaxy" hidden>
+    <p class="st-kicker">Toca la galaxia</p>
+    <div class="galaxy-wrap">
+      <div class="galaxy" id="st-galaxy" title="Tap!"></div>
+      <div class="galaxy-name" id="st-galaxy-name"></div>
+    </div>
+    <button class="btn btn-open" id="st-tap" type="button">Tap!</button>
+  </section>
+
+  <section class="st" data-stage="final" hidden>
+    <p class="st-final-name" id="st-final-name"></p>
+    <p class="st-kicker">Hecho solo para ti ❤️</p>
+    <button class="btn btn-ghost" id="st-again" type="button">Leer la carta otra vez</button>
+  </section>
+</div>
+
 <div class="letter-view" id="letter-view" role="dialog" aria-modal="true" aria-labelledby="big-name" hidden>
   <button class="lv-close" id="lv-close" type="button" aria-label="Cerrar carta">←</button>
   <article class="lv-paper">
