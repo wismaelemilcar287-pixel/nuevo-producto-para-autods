@@ -125,6 +125,18 @@ a { color: inherit; }
 .cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
 .hero-art { display: flex; flex-direction: column; align-items: center; gap: 14px; }
 .hint { font-size: .9rem; color: #c9c3ea; margin: 0; }
+.big-banner {
+  font-family: "Playfair Display", Georgia, serif;
+  font-weight: 700;
+  font-size: clamp(2.6rem, 11vw, 7.5rem);
+  line-height: .95;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--gold-2);
+  margin: 0 0 56px;
+  letter-spacing: .01em;
+  text-shadow: 4px 4px 0 var(--ink);
+}
 
 /* Envelope */
 .envelope {
