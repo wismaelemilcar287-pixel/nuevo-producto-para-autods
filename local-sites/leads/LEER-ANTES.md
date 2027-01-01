@@ -2,10 +2,10 @@
 
 ## Estado
 
-- **Filas listas:** 27 de 500. No llegué a 500.
+- **Filas listas:** 41 de 500 (27 en Ohio y 14 en Atlanta). No llegué a 500.
 - **Sector:** techadores (roofing), como en el video.
-- **Ciudades cubiertas:** Columbus, Cincinnati, Dayton, Akron, Toledo y Cleveland.
-- **Archivo:** `ohio-roofing-leads.csv`. Cada fila incluye el teléfono, la fuente, el estado y el mensaje en inglés.
+- **Ciudades cubiertas:** Columbus, Cincinnati, Dayton, Akron, Toledo y Cleveland (Ohio); Atlanta, Marietta, Decatur, Alpharetta, Roswell, Kennesaw y Smyrna (Georgia).
+- **Archivos:** `ohio-roofing-leads.csv` (Ohio) y `atlanta-roofing-leads.csv` (Atlanta y suburbios). Cada fila incluye el teléfono, la fuente, el estado y el mensaje en inglés.
 
 ## Antes de llamar o escribir
 
