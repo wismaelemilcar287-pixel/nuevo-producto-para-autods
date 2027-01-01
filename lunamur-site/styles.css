@@ -509,6 +509,46 @@ textarea { resize: vertical; }
 .foot .logo { color: var(--cream); }
 .foot-love { color: var(--gold-2); }
 
+/* Letter card details: a crease, snowflakes, a dashed name line and a sign-off */
+.lv-paper {
+  position: relative;
+  background-image:
+    linear-gradient(to bottom, transparent calc(50% - 1px), rgba(29, 27, 63, .08) 50%, transparent calc(50% + 1px)),
+    repeating-linear-gradient(transparent 0 47px, #e7e0f5 47px 48px);
+}
+.paper {
+  position: relative;
+  background-image:
+    linear-gradient(to bottom, transparent calc(50% - 1px), rgba(29, 27, 63, .08) 50%, transparent calc(50% + 1px)),
+    repeating-linear-gradient(transparent 0 33px, #e7e0f5 33px 34px);
+}
+.lv-paper::before,
+.lv-paper::after,
+.paper::before,
+.paper::after {
+  content: "❄";
+  position: absolute;
+  color: #e7a1b4;
+  line-height: 1;
+  pointer-events: none;
+}
+.lv-paper::before,
+.paper::before { top: 14px; right: 18px; font-size: 1.9rem; }
+.lv-paper::after,
+.paper::after { bottom: 14px; left: 18px; font-size: 1.3rem; opacity: .8; }
+.lv-name {
+  display: inline-block;
+  border-bottom: 2px dashed #e7a1b4;
+}
+.lv-sign {
+  font-family: "Caveat", cursive;
+  font-size: clamp(1.5rem, 4.5vw, 2rem);
+  line-height: 48px;
+  color: var(--display);
+  text-align: right;
+  margin: 24px 0 0;
+}
+
 /* Animations */
 @keyframes float {
   0%, 100% { transform: translateY(0); }
