@@ -397,8 +397,11 @@ textarea { resize: vertical; }
 }
 .share[hidden] { display: none; }
 .share-label { font-weight: 700; margin: 0; }
-.share input {
+.share textarea {
   font: inherit;
+  font-size: .9rem;
+  resize: none;
+  word-break: break-all;
   width: 100%;
   padding: 10px 12px;
   border: 2px solid var(--ink);
