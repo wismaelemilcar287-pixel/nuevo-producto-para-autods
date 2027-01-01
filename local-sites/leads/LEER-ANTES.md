@@ -1,0 +1,33 @@
+# Leads de techadores en Ohio: cómo usar el archivo
+
+## Estado
+
+- **Filas listas:** 27 de 500. No llegué a 500.
+- **Sector:** techadores (roofing), como en el video.
+- **Ciudades cubiertas:** Columbus, Cincinnati, Dayton, Akron, Toledo y Cleveland.
+- **Archivo:** `ohio-roofing-leads.csv`. Cada fila incluye el teléfono, la fuente, el estado y el mensaje en inglés.
+
+## Antes de llamar o escribir
+
+1. **Confirma cada número** en la web oficial del negocio o en su perfil de Google. Los números vienen de resultados de búsqueda y directorios, y ya encontré errores en algunos.
+2. **Revisa la licencia** en la ciudad o el estado. Cincinnati exige registro municipal anual para techadores.
+3. **Llama antes de escribir.** Si solo tienes el número de un celular, no mandes SMS en frío: en EE. UU. la ley TCPA exige consentimiento previo por escrito para mensajes de marketing a celulares, y cada mensaje sin consentimiento puede costar entre $500 y $1,500 en demandas.
+4. **Usa un formulario de contacto** de su web si existe, o WhatsApp solo si el negocio lo publica para consultas.
+
+## Cómo sonará el mensaje (en español)
+
+> Hola, le habla [TU NOMBRE] de [TU NEGOCIO]. Buscando techadores en [ciudad], vi que [dato del negocio]. Hice una página de muestra gratuita con solo información pública de su negocio. ¿Le puedo enviar el enlace? Sin costo y sin compromiso. Responda STOP si no quiere que le vuelva a escribir.
+
+Cada fila del CSV tiene el mensaje completo en inglés, porque los negocios están en Ohio. Sustituye `[YOUR NAME]` y `[YOUR BUSINESS]` antes de usarlo.
+
+## Reglas
+
+- Envía los mensajes tú, uno por uno, desde tu teléfono o tus cuentas.
+- Si alguien responde STOP, no le vuelvas a escribir nunca.
+- No digas que eres la empresa del negocio ni que tienes su aprobación.
+- La "personalización" de cada mensaje es solo lo que aparece en el listado del negocio, no un análisis de su web.
+- Los datos vienen de fuentes públicas. No uses datos personales ajenos al negocio.
+
+## Cómo seguir hasta 500
+
+Cada búsqueda aporta entre 3 y 8 negocios con teléfono y fuente. Para llegar a 500 hacen falta unas 60 a 80 búsquedas más, con más ciudades y sub-zonas. Además, muchos negocios no publican teléfono y habría que ir a su web.
