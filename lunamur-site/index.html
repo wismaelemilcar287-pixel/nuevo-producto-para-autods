@@ -134,9 +134,10 @@
             <input id="in-name" name="name" maxlength="30" value="Chanty" placeholder="Chanty" autocomplete="off">
           </label>
           <label>
-            Tu mensaje
-            <textarea id="in-msg" name="msg" rows="6" maxlength="400" placeholder="Escribe lo que sientes por Chanty…"></textarea>
+            Tu mensaje (hasta 10.000 palabras)
+            <textarea id="in-msg" name="msg" rows="8" placeholder="Escribe lo que sientes por Chanty…"></textarea>
           </label>
+          <p class="count" id="count" aria-live="polite">0 de 10.000 palabras</p>
           <button class="btn" type="submit">Ver mi emoción</button>
           <p class="note" id="note" role="status"></p>
         </form>
