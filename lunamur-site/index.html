@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Para Chanty, con amor — Tu marca</title>
-  <meta name="claude:search" content="Animated love letter landing page in Spanish: a wax-sealed envelope that opens on tap, a live letter preview while you type a name and a message, example cards, a three-step how-it-works section and a spinning galaxy of 'I love you' in many languages. Dark navy and gold, responsive. Similar to animated love letter and birthday surprise websites.">
+  <meta name="claude:search" content="Animated love letter landing page in Spanish: a wax-sealed envelope that opens on tap into a large letter view, a live letter preview while you type a name and a message, example cards, a three-step how-it-works section and a spinning galaxy of 'I love you' in many languages. Dark navy and gold, responsive. Similar to animated love letter and birthday surprise websites.">
   <meta name="description" content="Una carta de amor animada en un solo enlace, hecha solo para Chanty: un sobre sellado, tus palabras y un final especial.">
   <meta property="og:title" content="Para Chanty, con amor">
   <meta property="og:description" content="Un sobre sellado, tus palabras y un final especial, en un solo enlace.">
@@ -167,6 +167,14 @@
     <span class="foot-love">Hecho con amor para Chanty</span>
   </div>
 </footer>
+
+<div class="letter-view" id="letter-view" role="dialog" aria-modal="true" aria-labelledby="big-name" hidden>
+  <button class="lv-close" id="lv-close" type="button" aria-label="Cerrar carta">←</button>
+  <article class="lv-paper">
+    <p class="lv-name" id="big-name">Para Chanty</p>
+    <p class="lv-msg" id="big-msg">Tus palabras aparecerán aquí…</p>
+  </article>
+</div>
 
 <script src="app.js"></script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>

@@ -21,6 +21,8 @@
     setText('v-msg', body);
     setText('p-name', title);
     setText('p-msg', body);
+    setText('big-name', title);
+    setText('big-msg', body);
   }
 
   // Message limit: 10,000 words. Extra words are cut, so pasting long text also stops at the limit.
@@ -62,10 +64,9 @@
   // Envelope: click or press Enter/Space to open it.
   var envelope = $('envelope');
 
+  // Opening the envelope shows the letter in a large view.
   function toggleEnvelope() {
-    var open = envelope.classList.toggle('open');
-    envelope.setAttribute('aria-pressed', String(open));
-    envelope.setAttribute('aria-label', open ? 'Cerrar sobre' : 'Abrir sobre');
+    openLetterView();
   }
 
   envelope.addEventListener('click', toggleEnvelope);
@@ -76,13 +77,36 @@
     }
   });
 
-  // "Open" button: opens the envelope and brings it into view.
-  $('open-btn').addEventListener('click', function () {
+  // Large letter view: opened by the "Open" button or by the envelope.
+  var letterView = $('letter-view');
+  var closeLetter = $('lv-close');
+  var lastFocus = null;
+
+  function openLetterView() {
+    if (!letterView.hidden) return;
+    renderLetter();
+    lastFocus = document.activeElement;
     envelope.classList.add('open');
     envelope.setAttribute('aria-pressed', 'true');
     envelope.setAttribute('aria-label', 'Cerrar sobre');
-    envelope.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    setTimeout(function () {
+      letterView.hidden = false;
+      document.body.style.overflow = 'hidden';
+      closeLetter.focus();
+    }, 700);
+  }
+
+  function closeLetterView() {
+    letterView.hidden = true;
+    document.body.style.overflow = '';
+    if (lastFocus) lastFocus.focus();
+  }
+
+  closeLetter.addEventListener('click', closeLetterView);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !letterView.hidden) closeLetterView();
   });
+  $('open-btn').addEventListener('click', openLetterView);
 
   // Editor submit: there is no backend in this demo, so it only previews the letter.
   $('editor').addEventListener('submit', function (e) {

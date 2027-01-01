@@ -381,6 +381,61 @@ textarea { resize: vertical; }
 .note { font-size: .92rem; color: var(--muted); min-height: 1.4em; margin: 0; }
 .count { font-size: .85rem; color: var(--muted); margin: -8px 0 0; text-align: right; }
 .count.full { color: #a3123a; font-weight: 700; }
+
+/* Large letter view */
+.letter-view {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: #0b0e28;
+  display: grid;
+  place-items: start center;
+  padding: 88px 16px 32px;
+  overflow: auto;
+}
+.letter-view[hidden] { display: none; }
+.lv-close {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 2px solid var(--ink);
+  background: #fff;
+  color: var(--ink);
+  font-size: 1.4rem;
+  line-height: 1;
+  box-shadow: var(--shadow);
+  cursor: pointer;
+}
+.lv-paper {
+  width: min(760px, 100%);
+  min-height: 60vh;
+  background-color: var(--paper);
+  background-image: repeating-linear-gradient(transparent 0 47px, #e7e0f5 47px 48px);
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  box-shadow: 6px 6px 0 var(--ink);
+  padding: clamp(24px, 6vw, 56px);
+}
+.lv-name {
+  font-family: "Caveat", cursive;
+  font-size: clamp(2.2rem, 7vw, 3.2rem);
+  font-weight: 700;
+  color: var(--display);
+  line-height: 48px;
+  margin: 0;
+}
+.lv-msg {
+  font-family: "Caveat", cursive;
+  font-size: clamp(1.7rem, 5vw, 2.3rem);
+  line-height: 48px;
+  color: var(--ink);
+  white-space: pre-line;
+  word-break: break-word;
+  margin: 0;
+}
 .paper {
   background-color: var(--paper);
   background-image: repeating-linear-gradient(transparent 0 33px, #e7e0f5 33px 34px);
