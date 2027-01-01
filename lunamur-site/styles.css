@@ -386,6 +386,28 @@ textarea { resize: vertical; }
 .note { font-size: .92rem; color: var(--muted); min-height: 1.4em; margin: 0; }
 .count { font-size: .85rem; color: var(--muted); margin: -8px 0 0; text-align: right; }
 .count.full { color: #a3123a; font-weight: 700; }
+.btn-send { width: 100%; }
+.share {
+  display: grid;
+  gap: 8px;
+  padding: 16px;
+  border: 2px dashed var(--ink);
+  border-radius: 12px;
+  background: #fff;
+}
+.share[hidden] { display: none; }
+.share-label { font-weight: 700; margin: 0; }
+.share input {
+  font: inherit;
+  width: 100%;
+  padding: 10px 12px;
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  background: var(--paper);
+  color: var(--ink);
+}
+/* Recipient view: the letter is opened from a sent link, so the editor is hidden. */
+.recipient #crear { display: none; }
 
 /* Large letter view */
 .letter-view {

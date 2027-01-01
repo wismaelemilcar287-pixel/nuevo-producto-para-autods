@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Para Chanty, con amor — Luna Bella</title>
-  <meta name="claude:search" content="Animated love letter landing page in Spanish: a wax-sealed envelope that opens on tap into a large letter view, a live letter preview while you type a name and a message, example cards, a three-step how-it-works section and a spinning galaxy of 'I love you' in many languages. Dark navy and gold, responsive. Similar to animated love letter and birthday surprise websites.">
+  <meta name="claude:search" content="Animated love letter landing page in Spanish: a wax-sealed envelope that opens on tap into a large letter view, a live letter preview while you type a name and a message, a send link that opens the letter for the recipient, example cards, a three-step how-it-works section and a spinning galaxy of 'I love you' in many languages. Dark navy and gold, responsive. Similar to animated love letter and birthday surprise websites.">
   <meta name="description" content="Una carta de amor animada en un solo enlace, hecha solo para Chanty: un sobre sellado, tus palabras y un final especial.">
   <meta property="og:title" content="Para Chanty, con amor">
   <meta property="og:description" content="Un sobre sellado, tus palabras y un final especial, en un solo enlace.">
@@ -55,7 +55,7 @@
           <div class="env-flap"></div>
           <div class="seal" aria-hidden="true">♥</div>
         </div>
-        <p class="hint">Toca el sobre para abrirlo, Chanty</p>
+        <p class="hint" id="hint">Toca el sobre para abrirlo, Chanty</p>
         <button class="btn btn-open" id="open-btn" type="button">Open</button>
       </div>
     </div>
@@ -141,6 +141,12 @@
           <p class="count" id="count" aria-live="polite">0 de 10.000 palabras</p>
           <button class="btn" type="submit">Ver mi emoción</button>
           <p class="note" id="note" role="status"></p>
+          <button class="btn btn-send" id="send-btn" type="button">Enviar carta</button>
+          <div class="share" id="share" hidden>
+            <p class="share-label">Enlace para Chanty:</p>
+            <input id="share-url" type="text" readonly>
+            <button class="btn btn-sm" id="copy-btn" type="button">Copiar enlace</button>
+          </div>
         </form>
       </div>
       <div>

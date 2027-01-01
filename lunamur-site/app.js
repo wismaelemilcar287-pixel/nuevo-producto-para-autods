@@ -108,6 +108,105 @@
   });
   $('open-btn').addEventListener('click', openLetterView);
 
+  // Sending: the letter is saved as a document, and the link opens it.
+  var SHARE_BASE = 'https://claude.ai/artifact/BvETyQsaKFHU5Y48sExJZD';
+  var sendBtn = $('send-btn');
+  var shareBox = $('share');
+  var shareUrl = $('share-url');
+  var copyBtn = $('copy-btn');
+
+  function withTimeout(promise, ms) {
+    return Promise.race([
+      promise,
+      new Promise(function (_, reject) {
+        setTimeout(function () { reject(new Error('timeout')); }, ms);
+      })
+    ]);
+  }
+
+  // The db capability resolves to null when this view cannot use it.
+  function getDb() {
+    var c = window.claude;
+    if (!c || typeof c.use !== 'function') return Promise.resolve(null);
+    return Promise.resolve(c.use('db')).catch(function () { return null; });
+  }
+
+  function randomId() {
+    var bytes = new Uint8Array(12);
+    crypto.getRandomValues(bytes);
+    var out = '';
+    for (var i = 0; i < bytes.length; i++) out += (bytes[i] % 36).toString(36);
+    return out;
+  }
+
+  sendBtn.addEventListener('click', function () {
+    var name = inName.value.trim();
+    var message = inMsg.value.trim();
+    if (!message) {
+      setText('note', 'Escribe un mensaje antes de enviar.');
+      return;
+    }
+    sendBtn.disabled = true;
+    setText('note', 'Enviando carta…');
+    var id = randomId();
+    withTimeout(getDb(), 10000).then(function (db) {
+      if (!db) throw new Error('no-db');
+      return withTimeout(
+        db.doc('letters/' + id).set({ name: name, message: message, sentAt: Date.now() }),
+        10000
+      );
+    }).then(function () {
+      shareUrl.value = SHARE_BASE + '#c-' + id;
+      shareBox.hidden = false;
+      setText('note', 'Carta enviada. Copia el enlace y mándaselo.');
+    }).catch(function (err) {
+      setText('note', err.message === 'no-db'
+        ? 'Enviar no está disponible en esta vista.'
+        : 'No se pudo enviar la carta. Inténtalo de nuevo.');
+    }).then(function () {
+      sendBtn.disabled = false;
+    });
+  });
+
+  copyBtn.addEventListener('click', function () {
+    shareUrl.select();
+    var manual = 'Selecciona el enlace y cópialo a mano.';
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(shareUrl.value).then(
+        function () { setText('note', 'Enlace copiado.'); },
+        function () { setText('note', manual); }
+      );
+    } else {
+      setText('note', manual);
+    }
+  });
+
+  // Loads a letter for the recipient from a link like #c-<id>.
+  function loadLetter(id) {
+    var hint = $('hint');
+    hint.textContent = 'Abriendo tu carta…';
+    withTimeout(getDb(), 10000).then(function (db) {
+      if (!db) throw new Error('no-db');
+      return withTimeout(db.doc('letters/' + id).get(), 10000);
+    }).then(function (snap) {
+      if (!snap || !snap.exists) {
+        hint.textContent = 'No encontramos esta carta.';
+        return;
+      }
+      var data = snap.data();
+      inName.value = data.name || '';
+      inMsg.value = data.message || '';
+      onMessageInput();
+      document.body.classList.add('recipient');
+      hint.textContent = 'Toca el sobre para abrirlo' + (data.name ? ', ' + data.name : '');
+    }).catch(function () {
+      hint.textContent = 'Esta carta no se pudo abrir ahora. Inténtalo más tarde.';
+    });
+  }
+
+  var recvMatch = /^#c-([a-z0-9]{8,40})$/.exec(location.hash);
+  if (recvMatch) loadLetter(recvMatch[1]);
+
   // Editor submit: there is no backend in this demo, so it only previews the letter.
   $('editor').addEventListener('submit', function (e) {
     e.preventDefault();
