@@ -4,6 +4,7 @@
   --night-2: #171a3c;
   --cream: #fdf6ef;
   --paper: #fffdf8;
+  --card: #ffe4ec;
   --gold: #e8b567;
   --gold-2: #f4c55a;
   --lav: #bcaae8;
@@ -172,7 +173,7 @@ a { color: inherit; }
   right: 22px;
   top: 26px;
   height: 190px;
-  background: var(--paper);
+  background: var(--card);
   color: var(--letter-blue);
   border: 2px solid var(--letter-blue);
   border-radius: 6px;
@@ -443,7 +444,7 @@ textarea { resize: vertical; }
 .lv-paper {
   width: min(760px, 100%);
   min-height: 60vh;
-  background-color: var(--paper);
+  background-color: var(--card);
   background-image: repeating-linear-gradient(transparent 0 47px, #cfdbf5 47px 48px);
   border: 2px solid var(--letter-blue);
   border-radius: 12px;
@@ -469,7 +470,7 @@ textarea { resize: vertical; }
   margin: 0;
 }
 .paper {
-  background-color: var(--paper);
+  background-color: var(--card);
   background-image: repeating-linear-gradient(transparent 0 33px, #cfdbf5 33px 34px);
   border: 2px solid var(--letter-blue);
   border-radius: 12px;
