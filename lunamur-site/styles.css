@@ -319,6 +319,29 @@ a { color: inherit; }
   cursor: pointer;
 }
 .galaxy.still { animation-play-state: paused; }
+.galaxy-wrap {
+  position: relative;
+  width: min(420px, 90vw);
+  aspect-ratio: 1;
+  margin: 0 auto;
+}
+.galaxy-name {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  font-family: "Playfair Display", Georgia, serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: clamp(2rem, 6vw, 3rem);
+  color: var(--cream);
+  background: rgba(11, 14, 40, .75);
+  border: 2px solid var(--gold-2);
+  border-radius: 999px;
+  padding: 4px 20px;
+  white-space: nowrap;
+  pointer-events: none;
+}
 .galaxy span {
   position: absolute;
   left: 50%;
@@ -397,6 +420,7 @@ textarea { resize: vertical; }
 .foot nav { display: flex; gap: 18px; flex-wrap: wrap; }
 .foot a { color: inherit; }
 .foot .logo { color: var(--cream); }
+.foot-love { color: var(--gold-2); }
 
 /* Animations */
 @keyframes float {

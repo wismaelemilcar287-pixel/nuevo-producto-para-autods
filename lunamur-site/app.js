@@ -15,7 +15,7 @@
   function renderLetter() {
     var name = inName.value.trim();
     var msg = inMsg.value.trim();
-    var title = name ? 'Para ' + name : 'Para ti';
+    var title = name ? 'Para ' + name : 'Para Chanty';
     var body = msg || 'Tus palabras aparecerán aquí…';
     setText('v-name', title);
     setText('v-msg', body);
@@ -50,7 +50,7 @@
     envelope.classList.add('open');
     envelope.setAttribute('aria-pressed', 'true');
     envelope.setAttribute('aria-label', 'Cerrar sobre');
-    setText('note', 'Vista previa lista. Para guardar el enlace y publicarlo, conecta aquí tu backend.');
+    setText('note', 'Vista previa lista para Chanty. Para guardar el enlace y publicarlo, conecta aquí tu backend.');
     envelope.scrollIntoView({ behavior: 'smooth', block: 'center' });
   });
 
