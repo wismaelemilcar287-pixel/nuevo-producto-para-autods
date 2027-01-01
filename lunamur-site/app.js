@@ -156,7 +156,7 @@
         10000
       );
     }).then(function () {
-      shareUrl.value = SHARE_BASE + '#c-' + id;
+      shareUrl.value = SHARE_BASE + '#open-' + id;
       shareBox.hidden = false;
       setText('note', 'Carta enviada. Copia el enlace y mándaselo.');
     }).catch(function (err) {
@@ -181,7 +181,7 @@
     }
   });
 
-  // Loads a letter for the recipient from a link like #c-<id>.
+  // Loads a letter for the recipient from a link like #open-<id> (older #c-<id> links still work).
   function loadLetter(id) {
     var hint = $('hint');
     hint.textContent = 'Abriendo tu carta…';
@@ -204,7 +204,7 @@
     });
   }
 
-  var recvMatch = /^#c-([a-z0-9]{8,40})$/.exec(location.hash);
+  var recvMatch = /^#(?:open|c)-([a-z0-9]{8,40})$/.exec(location.hash);
   if (recvMatch) loadLetter(recvMatch[1]);
 
   // Editor submit: there is no backend in this demo, so it only previews the letter.
